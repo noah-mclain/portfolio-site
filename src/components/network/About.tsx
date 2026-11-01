@@ -15,7 +15,7 @@ export function About() {
       <LayerHead node="x" eyebrow="Input layer" title="About" />
       <div className="row about">
         <div className="left about-left">
-          <p className="bio">{profile.bio}</p>
+          <p className="bio" data-reveal="">{profile.bio}</p>
           <ul className="facts">
             <li className="fact" data-branch="">
               <b>Education</b>

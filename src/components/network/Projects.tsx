@@ -23,7 +23,7 @@ export function Projects({ cat, onClear }: Props) {
       </ol>
       {/* The engine announces filter changes here */}
       <p className="sr" id="live" aria-live="polite" />
-      <div className="more">
+      <div className="more" data-reveal="">
         <a className="nb" href="#/projects" onClick={() => trackEvent('view_all_projects')}>
           <span className="nd" /><span className="ed" /><span className="lb">All {projects.length} projects</span>
         </a>

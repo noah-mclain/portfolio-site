@@ -280,7 +280,8 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
         const yj = Math.max(y, Math.round(r.y) - J);
         move(cx, yj);
         const end: Pt = [side > 0 ? r.l - 12 : r.r + 12, yj + J];
-        trace([[cx, yj], [cx + side * J, yj + J], end], { start: 'dot', end: 'pad', branch: true });
+        const bt = trace([[cx, yj], [cx + side * J, yj + J], end], { start: 'dot', end: 'pad', branch: true });
+        lights.push({ el, at: bt.y0 + bt.total }); // its text appears when the branch reaches it
         fanOut(end[0], end[1], el.querySelector('.wts'), 1);
       } else if (el.closest('.awards')) {
         // The "with Payramid" node lights when the award bus reaches it
@@ -307,6 +308,8 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
         }
       }
     }
+    // Info with no node of its own (the bio, Contact's text, the footer) appears as the trace reaches its top
+    for (const r of board.querySelectorAll('[data-reveal]')) lights.push({ el: r, at: box(r).t });
     build(b);
   }
 
@@ -444,7 +447,14 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
     if (animating || (!reduced && tip < target - 0.5)) raf = requestAnimationFrame(frame);
   }
   const schedule = () => { if (!raf && alive) raf = requestAnimationFrame(frame); };
-  const relayout = () => { sizePortrait(); route(); update(); markSection(true); schedule(); };
+  /** Size and route from the real layout: hidden nodes and text are offset until the trace reaches them. */
+  const measure = () => {
+    board.classList.add('measuring');
+    sizePortrait();
+    route();
+    board.classList.remove('measuring');
+  };
+  const relayout = () => { measure(); update(); markSection(true); schedule(); };
 
   /** The current section is the last one whose top has passed 40% of the screen. */
   function markSection(force = false) {
@@ -544,8 +554,7 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
   ro.observe(board);
   document.fonts.ready.then(() => {
     if (!alive) return;
-    sizePortrait();
-    route();
+    measure();
     tip = traces.length ? traces[0].y0 : 0;
     update();
     schedule();
