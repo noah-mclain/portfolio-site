@@ -244,9 +244,10 @@ button.snode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .memcell .at::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; padding: 2px; background: conic-gradient(from var(--ang), transparent 0turn .5turn, var(--accent-soft) .8turn, var(--accent) .92turn, transparent .99turn); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; opacity: 0; pointer-events: none; }
 .memcell.parked .at::before { animation: lap 2.4s cubic-bezier(.65,0,.35,1) 1; }
 @keyframes lap { 0% { opacity: 0; --ang: 0deg; } 10% { opacity: 1; } 55% { opacity: 1; --ang: 360deg; } 100% { opacity: 0; --ang: 720deg; } }
-/* What the memory last stored, beside the node */
+/* What the memory last stored, beside the node. Keyboard focus anywhere in the hub opens it; a tap's
+   focus on the @ doesn't, or the contacts would stay open after the tap that closes it. */
 .readout { position: absolute; right: calc(100% + 14px); top: 26px; transform: translateY(-50%); font: 13px var(--nf-mono); color: var(--muted); white-space: nowrap; padding: 5px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 60%, transparent); border: 1px solid var(--border-strong); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); transition: opacity .2s; text-transform: lowercase; text-shadow: none; }
-.memcell:is(.parked, .hover, :focus-within, .open) .readout { opacity: 0; }
+.memcell:is(.parked, .hover, :has(:focus-visible), .open) .readout { opacity: 0; }
 .memcell .at { cursor: pointer; padding: 0; appearance: none; }
 .memcell .at:focus-visible { outline: 2px solid var(--accent); outline-offset: 9px; }
 /* The @ pings while the projects it hasn't shown you yet are waiting */
@@ -284,10 +285,10 @@ button.snode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .memcell .items::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 20px; width: 1.5px; margin-left: -.75px; background: var(--accent); opacity: .6; transform: scaleY(0); transform-origin: top; transition: transform .45s; }
 .memcell .items a { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--muted); opacity: 0; transform: translateY(-8px) scale(.7); transition: opacity .3s, transform .35s, border-color .2s, color .2s; pointer-events: none; }
 .memcell .items svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.memcell:is(.parked, .hover, :focus-within, .open) .items::before { transform: scaleY(1); }
-.memcell:is(.parked, .hover, :focus-within, .open) .items a { opacity: 1; transform: none; pointer-events: auto; border-color: var(--accent); color: var(--accent-soft); }
-.memcell:is(.parked, .hover, :focus-within, .open) .items a:nth-child(2) { transition-delay: .08s; }
-.memcell:is(.parked, .hover, :focus-within, .open) .items a:nth-child(3) { transition-delay: .16s; }
+.memcell:is(.parked, .hover, :has(:focus-visible), .open) .items::before { transform: scaleY(1); }
+.memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a { opacity: 1; transform: none; pointer-events: auto; border-color: var(--accent); color: var(--accent-soft); }
+.memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a:nth-child(2) { transition-delay: .08s; }
+.memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a:nth-child(3) { transition-delay: .16s; }
 /* At Contact the email button is right there, so the @ drops its email node */
 .memcell.parked .items .mail { display: none; }
 .memcell .items a:hover, .memcell .items a:focus-visible { background: var(--accent-bg-strong); }
@@ -338,7 +339,14 @@ body:has(.memcell:is(.hover, .open)) #trace .gate:not(.hid) { opacity: .15; }
   /* No memory line here: the @ is a fixed button bottom-right. Tap opens sections above it,
      with theme and contact in one row to its left. */
   .memcell { position: fixed; top: auto; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 30; }
-  .memcell .readout, .memcell .items::before { display: none; }
+  .memcell .readout { display: none; }
+  /* The contacts hang off the theme node, which hangs off the @: one line runs through them into it,
+     and they appear in order outward from the @ */
+  .memcell .items::before { left: 20px; right: -14px; top: 50%; bottom: auto; width: auto; height: 1.5px; margin: -.75px 0 0; transform: scaleX(0); transform-origin: right; transition: transform .4s .08s; }
+  .memcell:is(.parked, .hover, :has(:focus-visible), .open) .items::before { transform: scaleX(1); }
+  .memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a:nth-child(3) { transition-delay: .14s; }
+  .memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a:nth-child(2) { transition-delay: .22s; }
+  .memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a:nth-child(1) { transition-delay: .3s; }
   .memcell .items { top: 50%; left: auto; right: calc(100% + 64px); transform: translateY(-50%); flex-direction: row; gap: 12px; padding: 0; }
   .memcell .items a::after { display: none; }
   .memcell .theme-node { top: 50%; margin-top: -15px; left: auto; right: calc(100% + 20px); }
