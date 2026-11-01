@@ -2,13 +2,8 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { SocialRail } from '@/components/layout/SocialRail';
 import { Footer } from '@/components/layout/Footer';
-import { Hero } from '@/components/sections/Hero';
-import { About } from '@/components/sections/About';
-import { Skills } from '@/components/sections/Skills';
-import { Experience } from '@/components/sections/Experience';
-import { Projects } from '@/components/sections/Projects';
-import { Contact } from '@/components/sections/Contact';
 import { AllProjects } from '@/components/sections/AllProjects';
+import { Home } from '@/components/network/Home';
 
 // Decorative only, fetched and mounted once the main thread is idle so it
 // never competes with first paint.
@@ -67,23 +62,21 @@ export default function App() {
           <CircuitBackground />
         </Suspense>
       )}
-      <Navbar />
-      <SocialRail />
-      <main>
-        {isArchive ? (
-          <AllProjects />
-        ) : (
-          <>
-            <Hero />
-            <About />
-            <Skills />
-            <Experience />
-            <Projects />
-            <Contact />
-          </>
-        )}
-      </main>
-      <Footer />
+      {isArchive ? (
+        <>
+          <Navbar />
+          <SocialRail />
+          <main>
+            <AllProjects />
+          </main>
+          <Footer />
+        </>
+      ) : (
+        // The home page is one network: the @ is its nav, and it has its own footer
+        <main>
+          <Home />
+        </main>
+      )}
     </>
   );
 }

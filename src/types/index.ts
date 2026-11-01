@@ -4,7 +4,7 @@ export interface Profile {
   fullName: string;
   title: string;
   tagline: string;
-  bio: string[];
+  bio: string;
   availability: string;
   location: string;
   resumeUrl: string;
@@ -40,7 +40,11 @@ export interface Project {
   hook?: string;
   description: string;
   highlights: string[];
+  /** Two short lines for the home page; **double asterisks** bold a term. */
+  keyPoints: string[];
   tech: string[];
+  /** Skill names from `skills.ts` the project shows off; the skill filter ranks projects by them. */
+  skills: string[];
   status?: 'ongoing' | 'on-hold' | 'shipped' | 'archived';
   featured?: boolean;
   /** Shown on the home page's selected-work grid. */
@@ -69,15 +73,13 @@ export interface ExperienceEntry {
 
 export interface EducationEntry {
   degree: string;
-  institution: string;
-  partnerInstitution?: string;
+  /** Awarding schools, each drawn as a logo node that links to its site. */
+  schools: { name: string; url: string; logo: string }[];
   location: string;
   startDate: string;
   endDate: string;
   gpa?: string;
   major?: string;
-  /** Institution logos, drawn in the text color. */
-  logos?: string[];
   honors?: boolean;
 }
 
@@ -86,12 +88,15 @@ export interface Certification {
   issuer: string;
   /** Issuer's logo, drawn in the text color. */
   logo?: string;
+  /** Issuer's site, opened from the logo node. */
+  url?: string;
 }
 
 export interface Award {
   name: string;
   /** Finishing place, shown as a medal. */
   place: number;
+  /** Organizers, then the date last: "FinTech Egypt · Central Bank of Egypt · Sept 2026". */
   issuer: string;
   description: string;
   source: string;

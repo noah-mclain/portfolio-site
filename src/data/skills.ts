@@ -27,31 +27,31 @@ export const skills: Skill[] = [
   // ML & AI disciplines
   { name: 'Machine Learning', tags: ['Machine Learning & AI'] },
   { name: 'Deep Learning', tags: ['Machine Learning & AI'] },
-  { name: 'Natural Language Processing (NLP)', tags: ['Machine Learning & AI'] },
+  { name: 'NLP', tags: ['Machine Learning & AI'] },
   { name: 'Computer Vision', tags: ['Machine Learning & AI'] },
-  { name: 'Large Language Models (LLMs)', tags: ['Machine Learning & AI'] },
+  { name: 'LLMs', tags: ['Machine Learning & AI'] },
   { name: 'Reinforcement Learning', tags: ['Machine Learning & AI'] },
   { name: 'Speech Recognition', tags: ['Machine Learning & AI'] },
 
   // Frameworks & libraries
-  { name: 'PyTorch', tags: ['Frameworks & Libraries', 'Machine Learning & AI'] },
-  { name: 'TensorFlow', tags: ['Frameworks & Libraries', 'Machine Learning & AI'] },
-  { name: 'Scikit-learn', tags: ['Frameworks & Libraries', 'Machine Learning & AI'] },
-  { name: 'Hugging Face Transformers', tags: ['Frameworks & Libraries', 'Machine Learning & AI'] },
-  { name: 'OpenCV', tags: ['Frameworks & Libraries', 'Machine Learning & AI'] },
-  { name: 'Pandas', tags: ['Frameworks & Libraries', 'Machine Learning & AI'] },
-  { name: 'NumPy', tags: ['Frameworks & Libraries', 'Machine Learning & AI'] },
+  { name: 'PyTorch', tags: ['Frameworks & Libraries'] },
+  { name: 'TensorFlow', tags: ['Frameworks & Libraries'] },
+  { name: 'Scikit-learn', tags: ['Frameworks & Libraries'] },
+  { name: 'Hugging Face Transformers', tags: ['Frameworks & Libraries'] },
+  { name: 'OpenCV', tags: ['Frameworks & Libraries'] },
+  { name: 'Pandas', tags: ['Frameworks & Libraries'] },
+  { name: 'NumPy', tags: ['Frameworks & Libraries'] },
   { name: 'React', tags: ['Frameworks & Libraries', 'Frontend'] },
 
   // Data & infrastructure
   { name: 'MySQL', tags: ['Database', 'Backend'] },
   { name: 'Docker', tags: ['Cloud & DevOps', 'Backend'] },
   { name: 'Kubernetes', tags: ['Cloud & DevOps'] },
-  { name: 'Amazon Web Services (AWS)', tags: ['Cloud & DevOps', 'Backend', 'Database'] },
+  { name: 'AWS', tags: ['Cloud & DevOps', 'Backend', 'Database'] },
   { name: 'Git', tags: ['Cloud & DevOps'] },
   { name: 'CI/CD', tags: ['Cloud & DevOps'] },
   { name: 'Linux', tags: ['Cloud & DevOps', 'Backend'] },
-  { name: 'Blockchain (Hyperledger Fabric)', tags: ['Backend', 'Cloud & DevOps'] },
+  { name: 'Hyperledger Fabric', tags: ['Backend', 'Cloud & DevOps'] },
   { name: 'REST APIs', tags: ['Backend', 'Frontend'] },
 
   // Professional

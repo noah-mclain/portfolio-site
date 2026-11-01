@@ -8,10 +8,11 @@ import type { Award, Certification, EducationEntry, Language } from '@/types';
 export const education: EducationEntry[] = [
   {
     degree: 'B.Sc. Computer Science (Dual Degree)',
-    institution: 'Arab Academy for Science, Technology & Maritime Transport',
-    partnerInstitution: 'University of Northampton',
+    schools: [
+      { name: 'Arab Academy for Science, Technology & Maritime Transport', url: 'https://aast.edu/en/', logo: aastLogo },
+      { name: 'University of Northampton', url: 'https://www.northampton.ac.uk/', logo: uonLogo },
+    ],
     major: 'Computer Science',
-    logos: [aastLogo, uonLogo],
     location: 'Cairo, Egypt',
     startDate: 'Sept 2022',
     endDate: 'June 2026',
@@ -40,10 +41,10 @@ export const awards: Award[] = [
 ];
 
 export const certifications: Certification[] = [
-  { name: 'Microsoft ML Engineer Course', issuer: 'DEPI (Digital Egypt Pioneers Initiative)', logo: depiLogo },
-  { name: 'AI & Machine Learning Course', issuer: 'Universitat Autònoma de Barcelona', logo: uabLogo },
-  { name: 'First Place, AI/ML Project Submission', issuer: 'AASTMT', logo: aastLogo },
-  { name: 'Computer Science Camp', issuer: 'Carnegie Mellon University', logo: cmuLogo },
+  { name: 'Microsoft ML Engineer Course', issuer: 'DEPI (Digital Egypt Pioneers Initiative)', logo: depiLogo, url: 'https://mcit.gov.eg/en/Human_Capacity/MCIT/Digital_Egypt_Pioneers_Initiative' },
+  { name: 'AI & Machine Learning Course', issuer: 'Universitat Autònoma de Barcelona', logo: uabLogo, url: 'https://www.uab.cat/' },
+  { name: 'First Place, AI/ML Project Submission', issuer: 'AASTMT', logo: aastLogo, url: 'https://aast.edu/en/' },
+  { name: 'Computer Science Camp', issuer: 'Carnegie Mellon University', logo: cmuLogo, url: 'https://www.cmu.edu/' },
 ];
 
 export const languages: Language[] = [
