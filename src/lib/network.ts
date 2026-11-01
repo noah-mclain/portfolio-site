@@ -380,11 +380,25 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
     }
   }
 
+  /**
+   * Where the @ sits on the page. It rides mid-screen, but if the page bottoms out before Contact
+   * reaches mid-screen, it slides down over the last half-screen of scroll so it lands on Contact.
+   */
+  function headY() {
+    const mid = scrollY + innerHeight * 0.5;
+    if (!mem) return mid;
+    const maxScroll = document.documentElement.scrollHeight - innerHeight;
+    const short = mem.end - (maxScroll + innerHeight * 0.5);
+    if (short <= 0) return mid;
+    return mid + short * Math.max(0, Math.min(1, 1 - (maxScroll - scrollY) / (innerHeight * 0.5)));
+  }
+
   /** Reveal everything the tip has passed. Once drawn, a trace is part of the page and scrolls with it. */
   function update() {
+    const head = headY();
     for (const t of traces) {
       const at = reach(t.y0);
-      const budget = (t.head ? Math.min(at, scrollY + innerHeight * 0.5) : at) - t.y0;
+      const budget = (t.head ? Math.min(at, head) : at) - t.y0;
       let drawn = 0;
       if (budget > 0) {
         for (let k = 1; k < t.pts.length; k++) {
@@ -407,10 +421,10 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
     }
     markSection();
     if (mem) {
-      const mid = scrollY + innerHeight * 0.5;
-      memEl.classList.toggle('parked', mid >= mem.end - 1);
+      memEl.style.setProperty('--slide', `${head - (scrollY + innerHeight * 0.5)}px`);
+      memEl.classList.toggle('parked', head >= mem.end - 1);
       let last = '';
-      for (const gt of gates) if (gt.y <= mid + 1) last = gt.name;
+      for (const gt of gates) if (gt.y <= head + 1) last = gt.name;
       readout.textContent = last ? `c ← ${last}` : 'c';
     }
   }
@@ -419,7 +433,9 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
     raf = 0;
     // The @ waits on the first ⊕, so when that ⊕ is on screen its branch draws in right away
     const first = gates[0] && gates[0].y < scrollY + innerHeight ? gates[0].done : 0;
-    const target = reduced ? 1e9 : Math.max(scrollY + innerHeight * 0.72, first);
+    // At the very bottom everything left is on screen, so the trace finishes; it also keeps up with the @
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 ? document.documentElement.scrollHeight : 0;
+    const target = reduced ? 1e9 : Math.max(scrollY + innerHeight * 0.72, first, end, headY());
     if (target > tip) tip = reduced ? target : Math.min(target, tip + 2 + (target - tip) * 0.09);
     stepReplays(now);
     update();
