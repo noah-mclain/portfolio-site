@@ -33,7 +33,7 @@ export function Projects({ cat, onClear }: Props) {
 }
 
 /** One project; text and screenshot swap sides each row. Rows without a screenshot show text only. Filtered, it says why it was picked. */
-function Row({ p, i, cat }: { p: Project; i: number; cat: SkillTag | null }) {
+export function Row({ p, i, cat }: { p: Project; i: number; cat: SkillTag | null }) {
   const text = i % 2 ? 'left' : 'right', pic = i % 2 ? 'right' : 'left';
   const href = p.repo ?? p.link;
   return (

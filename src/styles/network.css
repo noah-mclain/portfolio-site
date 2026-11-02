@@ -312,6 +312,26 @@ button.snode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 #trace .gate:not(.hid) { transition: opacity .25s; }
 body:has(.memcell:is(.hover, .open)) #trace .gate:not(.hid) { opacity: .15; }
 
+/* Archive (#/projects): the home page's project rows on a static network. Each block draws in
+   once when it first comes on screen (Archive.tsx sets data-lit), then stays. */
+.archive .back { margin: 6px 0 0 68px; }
+.archive .rows { margin-top: clamp(3.5rem, 7vw, 5rem); }
+.archive .row { position: relative; }
+/* The center line: each row draws its stretch, down to the next row */
+.archive .row::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; bottom: calc(-1 * clamp(5rem, 9vw, 6.5rem)); width: 1.5px; margin-left: -.75px; background: var(--accent); opacity: .68; transform: scaleY(0); transform-origin: top; transition: transform 1s ease-out; }
+.archive .row:last-child::before { bottom: 0; }
+.archive .row[data-lit]::before { transform: scaleY(1); }
+/* Branches: a short edge from the line to each key point and to the stack, ending in a pad */
+.archive .body [data-branch] { position: relative; }
+.archive .body [data-branch]::before, .archive .body [data-branch]::after { content: ""; position: absolute; transition: opacity .45s; }
+.archive .body [data-branch]::before { top: .75em; width: calc(var(--rail) / 2 - 12px); height: 1.25px; background: var(--accent); opacity: .42; }
+.archive .body [data-branch]::after { top: calc(.75em - 3.5px); width: 7px; height: 7px; box-sizing: border-box; border-radius: 50%; border: 1.3px solid var(--accent); background: var(--bg); opacity: .7; }
+.archive .right.body [data-branch]::before { right: calc(100% + 12px); }
+.archive .right.body [data-branch]::after { right: calc(100% + 5px); }
+.archive .left.body [data-branch]::before { left: calc(100% + 12px); }
+.archive .left.body [data-branch]::after { left: calc(100% + 5px); }
+.archive .body [data-branch]:not([data-lit])::before, .archive .body [data-branch]:not([data-lit])::after { opacity: 0; }
+
 /* Phones: one column, the line runs down the left, no memory line */
 @media (max-width: 760px) {
   :root { --rail: 64px; }
@@ -357,4 +377,9 @@ body:has(.memcell:is(.hover, .open)) #trace .gate:not(.hid) { opacity: .15; }
   .memcell .theme-node::after { right: auto; left: 100%; width: 20px; }
   /* Labels flip to the left of the dots: the @ sits at the right edge here */
   .memcell .secs a span { background: var(--bg); left: auto; right: calc(100% + 12px); }
+  /* Archive: the line runs down the left rail, so every branch reaches left */
+  .archive .row::before { left: calc(var(--rail) / 2); }
+  .archive .back { margin-left: 0; }
+  .archive .left.body [data-branch]::before { left: auto; right: calc(100% + 12px); }
+  .archive .left.body [data-branch]::after { left: auto; right: calc(100% + 5px); }
 }

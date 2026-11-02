@@ -1,8 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Navbar } from '@/components/layout/Navbar';
-import { SocialRail } from '@/components/layout/SocialRail';
-import { Footer } from '@/components/layout/Footer';
-import { AllProjects } from '@/components/sections/AllProjects';
+import { Archive } from '@/components/network/Archive';
 import { Home } from '@/components/network/Home';
 
 // Decorative only, fetched and mounted once the main thread is idle so it
@@ -63,14 +60,9 @@ export default function App() {
         </Suspense>
       )}
       {isArchive ? (
-        <>
-          <Navbar />
-          <SocialRail />
-          <main>
-            <AllProjects />
-          </main>
-          <Footer />
-        </>
+        <main>
+          <Archive />
+        </main>
       ) : (
         // The home page is one network: the @ is its nav, and it has its own footer
         <main>

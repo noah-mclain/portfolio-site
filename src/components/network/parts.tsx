@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, CSSProperties, ReactNode } from 'react';
+import { profile } from '@/data/profile';
 
 /** Text with **double asterisks** around key terms, rendered with those terms in bold. */
 export const rich = (s: string) => s.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
@@ -49,5 +50,15 @@ export function Weight({ children, w }: { children: ReactNode; w?: number }) {
       <span className="sd" />
       {children}
     </li>
+  );
+}
+
+/** The page footer: a closing node, then the copyright. */
+export function SiteFoot() {
+  return (
+    <footer className="foot" data-reveal="">
+      <p className="lc">© {new Date().getFullYear()} {profile.fullName}</p>
+      <p>Built with React, TypeScript &amp; a lot of coffee.</p>
+    </footer>
   );
 }

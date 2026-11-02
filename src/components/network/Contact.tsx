@@ -1,10 +1,9 @@
 import { profile, socials } from '@/data/profile';
 import { trackEvent } from '@/lib/analytics';
-import { LayerHead, NodeLink } from './parts';
+import { LayerHead, NodeLink, SiteFoot } from './parts';
 
 /** The output layer. The memory line ends here and reads out through tanh into the title. */
 export function Contact() {
-  const year = new Date().getFullYear();
   return (
     <>
       <section className="layer" id="contact">
@@ -26,10 +25,7 @@ export function Contact() {
           <p className="channel" id="channel" data-reveal="">Or pick a channel<span aria-hidden="true">→</span></p>
         </div>
       </section>
-      <footer className="foot" data-reveal="">
-        <p className="lc">© {year} {profile.fullName}</p>
-        <p>Built with React, TypeScript &amp; a lot of coffee.</p>
-      </footer>
+      <SiteFoot />
     </>
   );
 }
