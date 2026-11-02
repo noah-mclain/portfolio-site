@@ -270,7 +270,9 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
           for (const nd of nodes) {
             const nb = box(nd);
             lights.push({ el: nd, at: t.y0 + before + (nb.y - laneTop) });
-            fanOut(nb.x, nb.y, nd.closest('.unit')!.querySelector('.wts'), 0.9);
+            const unit = nd.closest('.unit')!;
+            fanOut(nb.x, nb.y, unit.querySelector('.wts'), 0.9);
+            fanOut(nb.x, nb.y, unit.querySelector('.feeds'), 0.9); // filtered: the projects it feeds
           }
         }
         y = f.b;

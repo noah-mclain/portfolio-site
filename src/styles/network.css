@@ -202,22 +202,27 @@ button.snode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
    trace reaches it (data-lit). A filter redraw retracts and redraws them the same way. */
 :is(.lnode, .node, .dot, .snode, .via) { transition: opacity .4s, transform .45s, border-color .4s, color .4s, background .4s, box-shadow .6s; }
 :is(.lnode, .node, .dot, .snode, .via):not([data-lit]) { opacity: 0; transform: scale(.6); }
-:is(.titles, .row .body, .row .shot, .row .year, .unit h3, .wts li, [data-branch] > b, .lines > li, [data-reveal]) { transition: opacity .45s, transform .5s; }
+:is(.titles, .row .body, .row .shot, .row .year, .unit h3, .feeds-label, .wts li, [data-branch] > b, .lines > li, [data-reveal]) { transition: opacity .45s, transform .5s; }
 .lhead:has(> .lnode:not([data-lit])) .titles,
 .row:has(> .rail > [data-node]:not([data-lit])) :is(.body, .shot, .year),
-.unit:has(> .snode:not([data-lit])) :is(h3, .repick),
+.unit:has(> .snode:not([data-lit])) :is(h3, .feeds-label),
 .wts li:has(> :is(.sd, .lg):not([data-lit])),
 [data-branch]:not([data-lit]) > b,
 .lines > [data-branch]:not([data-lit]),
 [data-reveal]:not([data-lit]) { opacity: 0; transform: translateY(10px); }
 /* While the engine measures the layout to route the traces, those offsets are off */
-.board.measuring :is(.lnode, .node, .dot, .snode, .via, .titles, .row .body, .row .shot, .row .year, .unit h3, .repick, .wts li, [data-branch] > b, .lines > li, [data-reveal]) { transform: none !important; transition: none !important; }
-/* The filter's links to Projects and back */
-.repick, .clear { appearance: none; border: 1px solid var(--accent); border-radius: 999px; background: var(--bg); color: var(--accent); font: 13px var(--nf-mono); text-transform: lowercase; cursor: pointer; transition: opacity .45s, transform .5s, background .2s; }
-.repick { margin-top: 20px; padding: 4px 12px; }
+.board.measuring :is(.lnode, .node, .dot, .snode, .via, .titles, .row .body, .row .shot, .row .year, .unit h3, .feeds-label, .wts li, [data-branch] > b, .lines > li, [data-reveal]) { transform: none !important; transition: none !important; }
+/* Filtered: the projects a category feeds, as links off its node, and why each row was picked */
+.feeds-label { margin-top: 22px; font: 13px var(--nf-mono); color: var(--subtle); text-transform: lowercase; }
+.feeds { margin-top: 8px; }
+.feeds a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
+.feeds a:hover { text-decoration-color: var(--accent); }
+.matched { font: 13px var(--nf-mono); color: var(--accent); }
+/* The filter's way back */
+.clear { appearance: none; border: 1px solid var(--accent); border-radius: 999px; background: var(--bg); color: var(--accent); font: 13px var(--nf-mono); text-transform: lowercase; cursor: pointer; transition: opacity .45s, transform .5s, background .2s; }
 .clear { margin-left: 10px; padding: 1px 9px; }
-.repick:hover, .clear:hover { background: var(--accent-bg-strong); }
-.repick:focus-visible, .clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.clear:hover { background: var(--accent-bg-strong); }
+.clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #projects .eyebrow .filt { color: var(--accent); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

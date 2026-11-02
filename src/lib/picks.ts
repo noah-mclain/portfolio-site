@@ -9,12 +9,17 @@ export const skillsIn = (cat: SkillTag): string[] => skills.filter((s) => s.tags
 const usedBy = (s: string) => projects.filter((p) => p.skills.includes(s)).length;
 const rarity = (s: string) => Math.log((projects.length + 1) / usedBy(s));
 
+/** A project's skills that fall in a category, most telling (rarest) first. */
+export const matchedSkills = (p: Project, cat: SkillTag): string[] => {
+  const wanted = new Set(skillsIn(cat));
+  return p.skills.filter((s) => wanted.has(s)).sort((a, b) => rarity(b) - rarity(a));
+};
+
 /** The (at most 3) projects that best show off a skill category, best first. Projects with no match are left out. */
 export function rankProjects(cat: SkillTag): Project[] {
-  const wanted = new Set(skillsIn(cat));
   return projects
     // Dividing by √(skill count) favors focused projects without burying broad ones
-    .map((p, i) => ({ p, i, score: p.skills.filter((s) => wanted.has(s)).reduce((a, s) => a + rarity(s), 0) / Math.sqrt(p.skills.length) }))
+    .map((p, i) => ({ p, i, score: matchedSkills(p, cat).reduce((a, s) => a + rarity(s), 0) / Math.sqrt(p.skills.length) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || a.i - b.i) // ties keep newest first
     .slice(0, 3)

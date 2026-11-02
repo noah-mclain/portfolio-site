@@ -1,4 +1,4 @@
-import { rankProjects, skillsIn } from '@/lib/picks';
+import { projectId, rankProjects, skillsIn } from '@/lib/picks';
 import type { SkillTag } from '@/types';
 import { LayerHead, vars } from './parts';
 
@@ -17,7 +17,6 @@ interface Props {
 /** Hidden layer 1. Each category node fans out to its skills; filtered, one category sits on the center line. */
 export function Skills({ cat, onFilter }: Props) {
   const lanes: [string, SkillTag[]][] = cat ? [['c', [cat]]] : SIDES;
-  const toProjects = () => document.getElementById('projects')?.scrollIntoView({ block: 'start' });
   return (
     <section className="layer" id="skills">
       <LayerHead node="h₁" eyebrow="Hidden layer 1" title="Skills" />
@@ -26,7 +25,7 @@ export function Skills({ cat, onFilter }: Props) {
           <div key={side} className={`lane ${side}`} data-lane="">
             {cats.map((c, i) => {
               const on = c === cat;
-              const feeds = on ? rankProjects(c).length : 0;
+              const feeds = on ? rankProjects(c) : [];
               return (
                 <div className="unit" key={c} style={vars({ '--r': i + 1 })}>
                   <button type="button" className="snode" data-node="" data-cat={c} aria-pressed={on}
@@ -36,10 +35,16 @@ export function Skills({ cat, onFilter }: Props) {
                     <ul className="wts">
                       {skillsIn(c).map((n) => <li key={n}><span className="sd" /><span>{n}</span></li>)}
                     </ul>
+                    {/* Filtered: the projects this category now feeds branch off the node too */}
                     {on && (
-                      <button type="button" className="repick" onClick={toProjects}>
-                        feeds {feeds} project{feeds === 1 ? '' : 's'} ↓
-                      </button>
+                      <>
+                        <p className="feeds-label">feeds →</p>
+                        <ul className="wts feeds">
+                          {feeds.map((p) => (
+                            <li key={p.name}><span className="sd" /><a href={`#${projectId(p.name)}`} data-jump="">{p.name}</a></li>
+                          ))}
+                        </ul>
+                      </>
                     )}
                   </div>
                 </div>
