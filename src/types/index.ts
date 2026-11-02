@@ -83,28 +83,16 @@ export interface EducationEntry {
   honors?: boolean;
 }
 
-export interface Certification {
-  name: string;
-  issuer: string;
-  /** Issuer's logo, drawn in the text color. */
-  logo?: string;
-  /** Issuer's site, opened from the logo node. */
-  url?: string;
-}
-
 export interface Award {
   name: string;
   /** Finishing place, shown as a medal. */
   place: number;
-  /** Organizers, then the date last: "FinTech Egypt · Central Bank of Egypt · Sept 2026". */
+  /** Organizers, then the date last when known: "FinTech Egypt · Central Bank of Egypt · Sept 2026". */
   issuer: string;
   description: string;
   source: string;
-}
-
-export interface Language {
-  name: string;
-  proficiency: 'Native' | 'Fluent' | 'Intermediate' | 'Basic';
+  /** The project this award was won with; awards sharing one feed a single node. */
+  via?: string;
 }
 
 export interface NavLink {

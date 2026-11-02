@@ -244,9 +244,9 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
         trace([[n.x, n.b], [n.x, uy], [ex, uy], [ex + J, uy + J], [cx - J, uy + J], [cx, uy + 2 * J]]);
         x = cx; y = uy + 2 * J;
       } else if (el.matches('[data-sub]')) {
-        // Sub-layer: each award's title feeds a bus that lands on the "with Payramid" node
+        // Sub-layer: each Payramid award's title feeds a bus that lands on the "with Payramid" node
         if (narrow) continue;
-        const awards = [...el.querySelectorAll('.award b')].map((bEl) => textBox(bEl));
+        const awards = [...el.querySelectorAll('.award[data-via] b')].map((bEl) => textBox(bEl));
         const via = box(el.querySelector('.via .vn')!);
         const bx = via.l - 16;
         const ys = awards.map((a) => a.y);

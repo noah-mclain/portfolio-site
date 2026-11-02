@@ -99,13 +99,14 @@ html, body { overflow-x: clip; }
 .bio { font-size: 1.12em; line-height: 1.6; max-width: 40ch; padding-top: 2px; }
 .facts { display: flex; flex-direction: column; gap: 22px; padding-top: 2px; }
 .fact b, .award b { display: block; font: 700 16.5px/1.35 var(--nf-display); text-transform: lowercase; }
-.sub { font: 14px/1.5 var(--nf-mono); color: var(--subtle); margin-top: 3px; }
-.sub a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; text-transform: lowercase; }
-.sub a:hover { text-decoration-color: var(--accent); }
-/* Both awards feed one sub-node: Payramid */
-.awards { display: grid; grid-template-columns: minmax(0,1fr) 170px; align-items: center; }
-.awards .wts { gap: 16px; }
-.via { grid-column: 2; grid-row: 1; align-self: center; display: inline-flex; align-items: center; gap: 8px; padding-left: 46px; text-decoration: none; font: 700 15px var(--nf-display); text-transform: lowercase; color: var(--text); }
+/* Awards won with Payramid feed one sub-node beside them. The list's items sit directly on the grid
+   so the node can span just their rows (--via-rows, set from the data). */
+.awards { display: grid; grid-template-columns: minmax(0,1fr) 150px; align-items: center; row-gap: 16px; margin-top: 14px; }
+.awards > .wts { display: contents; }
+.award { grid-column: 1; }
+/* Room at the end of a Payramid award's title, so its edge always runs a little before the bus turns */
+.award[data-via] .wt-main { padding-right: 12px; }
+.via { grid-column: 2; grid-row: var(--via-rows, 1); align-self: center; display: inline-flex; align-items: center; gap: 8px; padding-left: 52px; text-decoration: none; font: 700 15px var(--nf-display); text-transform: lowercase; color: var(--text); }
 .via .vn { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--bg); transition: border-color .4s, background .4s, box-shadow .4s; }
 [data-lit].via .vn { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg-strong); }
 .via:hover { color: var(--accent); }
@@ -116,12 +117,10 @@ html, body { overflow-x: clip; }
 .lane.l .wts li { flex-direction: row-reverse; padding-left: 0; padding-right: 18px; }
 .sd { flex: none; width: 7px; height: 7px; border-radius: 50%; border: 1.3px solid var(--border-strong); background: var(--bg); transition: background .3s, border-color .3s; }
 [data-lit].sd { border-color: var(--accent); background: var(--accent); }
-.wts .lvl { color: var(--subtle); }
 .facts { gap: 30px; }
 .left .wts li { flex-direction: row-reverse; padding-left: 0; padding-right: 18px; }
 .wts li.award { align-items: flex-start; }
 .wt-main { color: var(--text); font-weight: 700; }
-.wt-sub { color: var(--subtle); font-size: 14px; }
 .wt-link { font-size: 14px; color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
 .wt-link:hover { text-decoration-color: var(--accent); }
 /* Logo weights: institutions as clickable sub-nodes; their name appears after a 2 second hover */
