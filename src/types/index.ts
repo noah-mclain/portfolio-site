@@ -45,7 +45,7 @@ export interface Project {
   tech: string[];
   /** Skill names from `skills.ts` the project shows off; the skill filter ranks projects by them. */
   skills: string[];
-  status?: 'ongoing' | 'on-hold' | 'shipped' | 'archived';
+  status?: 'ongoing' | 'on-hold' | 'shipped';
   featured?: boolean;
   /** Shown on the home page's selected-work grid. */
   spotlight?: boolean;
@@ -56,6 +56,12 @@ export interface Project {
   video?: string;
   link?: string;
   repo?: string;
+  /** Public project website. */
+  site?: string;
+  /** Additional figures shown in the project write-up. */
+  gallery?: { src: string; caption: string }[];
+  /** Optional project-specific write-up paragraphs. */
+  writeup?: string[];
 }
 
 export interface ExperienceEntry {

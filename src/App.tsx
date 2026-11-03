@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Archive } from '@/components/network/Archive';
 import { Home } from '@/components/network/Home';
+import { ProjectPost } from '@/components/network/ProjectPost';
+import { projects, slug } from '@/data/projects';
 
 // Decorative only, fetched and mounted once the main thread is idle so it
 // never competes with first paint.
@@ -37,10 +39,14 @@ function useHashRoute() {
 export default function App() {
   const idle = useIdleMount();
   const hash = useHashRoute();
-  const isArchive = hash === '#/projects';
+  const match = hash.match(/^#\/projects\/(.*)$/);
+  const projectSlug = match?.[1].replace(/\/$/, '');
+  const project = projectSlug ? projects.find((candidate) => slug(candidate.name) === projectSlug) : undefined;
+  const isArchive = hash === '#/projects' || Boolean(match && !project);
+  const isPost = Boolean(project);
 
   useEffect(() => {
-    if (isArchive) {
+    if (isArchive || isPost) {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       return;
     }
@@ -50,7 +56,7 @@ export default function App() {
     if (target && !target.startsWith('/')) {
       document.getElementById(target)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
     }
-  }, [isArchive]);
+  }, [isArchive, isPost, project]);
 
   return (
     <>
@@ -63,6 +69,8 @@ export default function App() {
         <main>
           <Archive />
         </main>
+      ) : project ? (
+        <ProjectPost project={project} />
       ) : (
         // The home page is one network: the @ is its nav, and it has its own footer
         <main>
