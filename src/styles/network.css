@@ -54,11 +54,11 @@ html, body { overflow-x: clip; }
 /* Node buttons: a pad, an edge, a label. Primary fills its pad. */
 .nb { display: inline-flex; align-items: center; text-decoration: none; font: 700 16px var(--nf-display); text-transform: lowercase; color: var(--text); cursor: pointer; background: none; border: 0; padding: 6px 0; }
 .nb .nd { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--bg); transition: background .2s, box-shadow .3s; }
-.nb .ed { flex: none; width: 22px; height: 1.5px; background: var(--accent); opacity: .6; transition: width .25s, opacity .25s; }
-.nb .lb { padding-left: 8px; }
+.nb .ed { flex: none; width: 22px; height: 1.5px; background: var(--accent); opacity: .6; transform-origin: left; transition: transform .25s, opacity .25s; }
+.nb .lb { padding-left: 8px; transition: transform .25s; }
 .nb.primary .nd { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg-strong); }
-.nb:hover .ed, .nb:focus-visible .ed { width: 34px; opacity: 1; }
-.nb:hover .lb, .nb:focus-visible .lb { color: var(--accent); }
+.nb:hover .ed, .nb:focus-visible .ed { transform: scaleX(calc(34 / 22)); opacity: 1; }
+.nb:hover .lb, .nb:focus-visible .lb { transform: translateX(12px); color: var(--accent); }
 .nb:hover .nd { box-shadow: 0 0 0 5px var(--accent-bg-strong); }
 .nbs { display: flex; flex-wrap: wrap; gap: 10px 32px; }
 
@@ -259,15 +259,17 @@ button.snode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 @keyframes ping-at { from { box-shadow: 0 0 0 6px var(--accent-bg), 0 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent); } to { box-shadow: 0 0 0 6px var(--accent-bg), 0 0 0 16px transparent; } }
 
 /* Sections fan up the memory line from the @. Hidden ones are also out of the tab order. */
-.memcell .secs { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 14px; padding-bottom: 20px; pointer-events: none; visibility: hidden; transition: visibility 0s .35s; }
-.memcell .secs::before { content: ""; position: absolute; left: 50%; bottom: 0; top: 7px; width: 1.5px; margin-left: -.75px; background: var(--accent); opacity: .6; transform: scaleY(0); transform-origin: bottom; transition: transform .45s; }
-.memcell .secs a { position: relative; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--accent-soft); background: var(--bg); opacity: 0; transform: translateY(10px) scale(.6); transition: opacity .3s, transform .35s, background .2s, box-shadow .2s; }
-.memcell .secs a span { position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); font: 13px var(--nf-mono); color: var(--muted); white-space: nowrap; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--bg) 75%, transparent); transition: color .2s; }
-.memcell .secs a:is(:hover, :focus-visible) { background: var(--accent-bg-strong); }
+.memcell .secs { position: absolute; bottom: 100%; left: calc(50% - 7px); display: flex; flex-direction: column; width: max-content; padding-bottom: 13px; pointer-events: none; visibility: hidden; transition: visibility 0s .35s; }
+.memcell .secs::before { content: ""; position: absolute; left: 7px; bottom: 0; top: 14px; width: 1.5px; margin-left: -.75px; background: var(--accent); opacity: .6; transform: scaleY(0); transform-origin: bottom; transition: transform .45s; }
+.memcell .secs::after { content: ""; position: absolute; inset: 0 0 -26px; z-index: -1; }
+.memcell .secs a { position: relative; display: grid; grid-template-columns: 14px 1fr; align-items: center; gap: 12px; height: 28px; opacity: 0; transform: translateY(10px) scale(.6); transition: opacity .3s, transform .35s; }
+.memcell .secs a::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--accent-soft); background: var(--bg); transition: background .2s, box-shadow .2s; }
+.memcell .secs a span { font: 13px var(--nf-mono); color: var(--muted); white-space: nowrap; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--bg) 75%, transparent); transition: color .2s; }
+.memcell .secs a:is(:hover, :focus-visible)::before { background: var(--accent-bg-strong); }
 .memcell .secs a:is(:hover, :focus-visible) span, .memcell .secs a[aria-current="true"] span { color: var(--text); }
 .memcell .secs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.memcell .secs a[aria-current="true"] { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg-strong); }
-.memcell .secs a.changed { border-color: var(--accent); animation: ping 1.4s ease-out infinite; }
+.memcell .secs a[aria-current="true"]::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg-strong); }
+.memcell .secs a.changed::before { border-color: var(--accent); animation: ping 1.4s ease-out infinite; }
 @keyframes ping { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } to { box-shadow: 0 0 0 8px transparent; } }
 .memcell:is(.hover, .open) .secs { pointer-events: auto; visibility: visible; transition: visibility 0s; }
 .memcell:is(.hover, .open) .secs::before { transform: scaleY(1); }
@@ -376,7 +378,11 @@ body:has(.memcell:is(.hover, .open)) #trace .gate:not(.hid) { opacity: .15; }
   .memcell .theme-node { top: 50%; margin-top: -15px; left: auto; right: calc(100% + 20px); }
   .memcell .theme-node::after { right: auto; left: 100%; width: 20px; }
   /* Labels flip to the left of the dots: the @ sits at the right edge here */
-  .memcell .secs a span { background: var(--bg); left: auto; right: calc(100% + 12px); }
+  .memcell .secs { left: auto; right: calc(50% - 7px); }
+  .memcell .secs::before { left: auto; right: 6.25px; margin-left: 0; }
+  .memcell .secs a { grid-template-columns: 1fr 14px; }
+  .memcell .secs a::before { grid-column: 2; grid-row: 1; }
+  .memcell .secs a span { grid-column: 1; grid-row: 1; justify-self: end; background: var(--bg); }
   /* Archive: the line runs down the left rail, so every branch reaches left */
   .archive .row::before { left: calc(var(--rail) / 2); }
   .archive .back { margin-left: 0; }
