@@ -7,10 +7,7 @@ export const profile: Profile = {
   title: "AI/ML Engineer",
   tagline:
     "I build intelligent agents, fine-tune LLMs, and ship systems, from blockchain payroll rails to autonomous tooling.",
-  bio: [
-    "I'm an AI/ML engineer who turns research into practical software, mostly agents and LLM systems.",
-    "I graduated in Computer Science with Honors, built Payramid, an award-winning blockchain payroll platform, and interned at SAIB Bank and Dell Technologies.",
-  ],
+  bio: "I work mostly on agents and LLM systems, from the data pipeline through evaluation to deployment.",
   availability: "Open to AI/ML roles",
   location: "Cairo, Egypt",
   resumeUrl: "Nada-Ahmed-CV.pdf",

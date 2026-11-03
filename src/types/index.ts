@@ -4,7 +4,7 @@ export interface Profile {
   fullName: string;
   title: string;
   tagline: string;
-  bio: string[];
+  bio: string;
   availability: string;
   location: string;
   resumeUrl: string;
@@ -40,8 +40,12 @@ export interface Project {
   hook?: string;
   description: string;
   highlights: string[];
+  /** Two short lines for the home page; **double asterisks** bold a term. */
+  keyPoints: string[];
   tech: string[];
-  status?: 'ongoing' | 'on-hold' | 'shipped' | 'archived';
+  /** Skill names from `skills.ts` the project shows off; the skill filter ranks projects by them. */
+  skills: string[];
+  status?: 'ongoing' | 'on-hold' | 'shipped';
   featured?: boolean;
   /** Shown on the home page's selected-work grid. */
   spotlight?: boolean;
@@ -52,6 +56,12 @@ export interface Project {
   video?: string;
   link?: string;
   repo?: string;
+  /** Public project website. */
+  site?: string;
+  /** Additional figures shown in the project write-up. */
+  gallery?: { src: string; caption: string }[];
+  /** Optional project-specific write-up paragraphs. */
+  writeup?: string[];
 }
 
 export interface ExperienceEntry {
@@ -69,37 +79,26 @@ export interface ExperienceEntry {
 
 export interface EducationEntry {
   degree: string;
-  institution: string;
-  partnerInstitution?: string;
+  /** Awarding schools, each drawn as a logo node that links to its site. */
+  schools: { name: string; url: string; logo: string }[];
   location: string;
   startDate: string;
   endDate: string;
   gpa?: string;
   major?: string;
-  /** Institution logos, drawn in the text color. */
-  logos?: string[];
   honors?: boolean;
-}
-
-export interface Certification {
-  name: string;
-  issuer: string;
-  /** Issuer's logo, drawn in the text color. */
-  logo?: string;
 }
 
 export interface Award {
   name: string;
   /** Finishing place, shown as a medal. */
   place: number;
+  /** Organizers, then the date last when known: "FinTech Egypt · Central Bank of Egypt · Sept 2026". */
   issuer: string;
   description: string;
   source: string;
-}
-
-export interface Language {
-  name: string;
-  proficiency: 'Native' | 'Fluent' | 'Intermediate' | 'Basic';
+  /** The project this award was won with; awards sharing one feed a single node. */
+  via?: string;
 }
 
 export interface NavLink {

@@ -1,0 +1,468 @@
+/*
+ * The home page's network design. Titles sit left; the hidden-state trace underlines each title
+ * then runs down the center line (a left rail on phones). A memory line runs down the right and
+ * the @ rides it as the memory cell, which is also the nav. Traces are drawn by src/lib/network.ts.
+ */
+@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
+/* Short names over the theme tokens, so the rules below read like the design */
+:root {
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --border: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --text: var(--color-text);
+  --muted: var(--color-text-muted);
+  --subtle: var(--color-text-subtle);
+  --accent: var(--color-accent);
+  --accent-soft: var(--color-accent-soft);
+  --accent-bg: var(--color-accent-bg);
+  --accent-bg-strong: var(--color-accent-bg-strong);
+  --ok: var(--color-ok);
+  --nf-display: 'IBM Plex Mono', 'Courier Prime', ui-monospace, monospace;
+  --nf-mono: 'Courier Prime', 'Courier New', ui-monospace, monospace;
+  --nf-body: 'Courier Prime', 'Courier New', ui-monospace, monospace;
+  --rail: 128px;
+}
+/* Accent text needs more contrast on the light background than the token gives */
+[data-theme='light'] { --accent-soft: #46208a; }
+
+html, body { overflow-x: clip; }
+.board { color: var(--text); font-family: var(--nf-body); font-size: 16.5px; line-height: 1.6; }
+/* One rule for case: headings, names, labels, meta and controls are lowercase; sentences keep normal case. */
+.lc { text-transform: lowercase; }
+/* One rule for case: headings, names, labels, meta and controls are lowercase; sentences keep normal case. */
+.lc { text-transform: lowercase; }
+
+.board { position: relative; z-index: 1; max-width: 1104px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: 40px; }
+.board > :not(#trace):not(.memtrack) { position: relative; z-index: 1; }
+/* A soft halo in the page color keeps text clear of the background circuit, without boxing it in */
+.board { text-shadow: 0 0 2px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg); }
+
+/* The traces: an SVG in the page, so it scrolls with the text */
+#trace { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+#trace .t { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .68; }
+#trace .t.br { stroke-width: 1.25; opacity: .42; }
+#trace .pad { fill: var(--bg); stroke: var(--accent); stroke-width: 1.3; opacity: .7; }
+#trace .jd { fill: var(--accent); opacity: .7; }
+#trace .gate circle { fill: var(--bg); stroke: var(--accent); stroke-width: 1.4; }
+#trace .gate path { stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; }
+#trace .lbl { fill: var(--accent); font: 13px var(--nf-mono); text-anchor: middle; }
+#trace .hid { opacity: 0; transition: opacity .25s; }
+#trace .rail { fill: none; stroke: var(--accent); stroke-width: 1.25; stroke-dasharray: 2 6; stroke-linecap: round; opacity: .4; }
+
+/* Node buttons: a pad, an edge, a label. Primary fills its pad. */
+.nb { display: inline-flex; align-items: center; text-decoration: none; font: 700 16px var(--nf-display); text-transform: lowercase; color: var(--text); cursor: pointer; background: none; border: 0; padding: 6px 0; }
+.nb .nd { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--bg); transition: background .2s, box-shadow .3s; }
+.nb .ed { flex: none; width: 22px; height: 1.5px; background: var(--accent); opacity: .6; transform-origin: left; transition: transform .25s, opacity .25s; }
+.nb .lb { padding-left: 8px; transition: transform .25s; }
+.nb.primary .nd { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg-strong); }
+.nb:hover .ed, .nb:focus-visible .ed { transform: scaleX(calc(34 / 22)); opacity: 1; }
+.nb:hover .lb, .nb:focus-visible .lb { transform: translateX(12px); color: var(--accent); }
+.nb:hover .nd { box-shadow: 0 0 0 5px var(--accent-bg-strong); }
+.nbs { display: flex; flex-wrap: wrap; gap: 10px 32px; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; padding-block: 72px 40px; }
+.hero-copy { display: flex; flex-direction: column; gap: 18px; }
+.status { display: flex; align-items: center; gap: 8px; color: var(--muted); font: 14px var(--nf-mono); }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.hero h1 { font: 700 clamp(2.5rem, 1.8rem + 3vw, 4.2rem) / 1.05 var(--nf-display); letter-spacing: -.02em; }
+.hero h1 .name, .hero h1 [data-origin] { color: var(--accent); }
+.hero .title { font: 700 clamp(1.3rem, 1.1rem + 1vw, 1.8rem) var(--nf-display); color: var(--muted); }
+.hero .tagline { max-width: 44ch; color: var(--muted); line-height: 1.65; }
+.hero .nbs { margin-top: 10px; }
+/* Portrait framed like the circuit: an accent hairline with 45° cut corners, matching the trace's elbows */
+.portrait { --cut: 26px; justify-self: center; position: relative; padding: 1.5px; background: color-mix(in srgb, var(--accent) 60%, transparent); clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; clip-path: polygon(calc(var(--cut) - 1px) 0, 100% 0, 100% calc(100% - var(--cut) + 1px), calc(100% - var(--cut) + 1px) 100%, 0 100%, 0 calc(var(--cut) - 1px)); }
+.portrait::after { content: ""; position: absolute; inset: 1.5px; pointer-events: none; background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--accent) 16%, transparent)); clip-path: inherit; }
+
+/* Section titles */
+.layer { padding-top: clamp(5rem, 9vw, 7rem); }
+.lhead { display: flex; align-items: center; gap: 16px; margin-bottom: clamp(3.5rem, 7vw, 5rem); }
+.lhead.tight { margin-bottom: 18px; }
+.lnode { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--bg); font: 16px var(--nf-mono); color: var(--subtle); transition: border-color .4s, color .4s, background .4s, box-shadow .6s; }
+[data-lit].lnode { border-color: var(--accent); color: var(--accent-soft); background: linear-gradient(var(--accent-bg-strong), var(--accent-bg-strong)), var(--bg); box-shadow: 0 0 0 6px var(--accent-bg); }
+.titles { display: flex; flex-direction: column; }
+.eyebrow { font: 13px var(--nf-mono); color: var(--subtle); }
+.lhead h2 { font: 700 clamp(1.9rem, 1.5rem + 1.6vw, 2.7rem) / 1.1 var(--nf-display); letter-spacing: -.02em; }
+
+/* Center-line rows */
+.row { display: grid; grid-template-columns: minmax(0,1fr) var(--rail) minmax(0,1fr); align-items: start; }
+.row .rail { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; align-items: center; }
+.row .left { grid-column: 1; grid-row: 1; text-align: right; }
+.row .right { grid-column: 3; grid-row: 1; }
+.row > .right, .lane.r .unit, .lane.c .unit { padding-right: var(--mem-gutter, 0px); }
+
+/* About */
+.about-left { display: flex; flex-direction: column; align-items: flex-end; gap: 44px; }
+.bio { font-size: 1.12em; line-height: 1.6; max-width: 40ch; padding-top: 2px; }
+.facts { display: flex; flex-direction: column; gap: 22px; padding-top: 2px; }
+.fact b, .award b { display: block; font: 700 16.5px/1.35 var(--nf-display); text-transform: lowercase; }
+/* Awards won with Payramid feed one sub-node beside them. The list's items sit directly on the grid
+   so the node can span just their rows (--via-rows, set from the data). */
+.awards { display: grid; grid-template-columns: minmax(0,1fr) 150px; align-items: center; row-gap: 16px; margin-top: 14px; }
+.awards > .wts { display: contents; }
+.award { grid-column: 1; }
+/* Room at the end of a Payramid award's title, so its edge always runs a little before the bus turns */
+.award[data-via] .wt-main { padding-right: 12px; }
+.via { grid-column: 2; grid-row: var(--via-rows, 1); align-self: center; display: inline-flex; align-items: center; gap: 8px; padding-left: 52px; text-decoration: none; font: 700 15px var(--nf-display); text-transform: lowercase; color: var(--text); }
+.via .vn { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--bg); transition: border-color .4s, background .4s, box-shadow .4s; }
+[data-lit].via .vn { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg-strong); }
+.via:hover { color: var(--accent); }
+.via small { display: block; font: 13px var(--nf-mono); color: var(--subtle); font-weight: 400; }
+/* Weights: a node fans out to sub-nodes, one edge each, like a dense layer. Edges are drawn in the SVG. */
+.wts { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; font: 15px/1.45 var(--nf-body); color: var(--muted); text-transform: lowercase; }
+.wts li { display: flex; align-items: center; gap: 10px; padding-left: 18px; }
+.lane.l .wts li { flex-direction: row-reverse; padding-left: 0; padding-right: 18px; }
+.sd { flex: none; width: 7px; height: 7px; border-radius: 50%; border: 1.3px solid var(--border-strong); background: var(--bg); transition: background .3s, border-color .3s; }
+[data-lit].sd { border-color: var(--accent); background: var(--accent); }
+.facts { gap: 30px; }
+.left .wts li { flex-direction: row-reverse; padding-left: 0; padding-right: 18px; }
+.wts li.award { align-items: flex-start; }
+.wt-main { color: var(--text); font-weight: 700; }
+.wt-link { font-size: 14px; color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
+.wt-link:hover { text-decoration-color: var(--accent); }
+/* Logo weights: institutions as clickable sub-nodes; their name appears after a 2 second hover */
+.lg { flex: none; position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.3px solid var(--border-strong); background: var(--bg); color: var(--accent-soft); text-decoration: none; transition: border-color .3s, background .3s; }
+.lg .logo { width: 17px; height: 17px; opacity: .5; }
+[data-lit].lg { border-color: var(--accent); background: linear-gradient(var(--accent-bg-strong), var(--accent-bg-strong)), var(--bg); }
+[data-lit].lg .logo { opacity: 1; }
+.lg:hover { border-color: var(--accent-soft); }
+.medal { font: 700 13px var(--nf-display); }
+.lg::after { content: attr(data-name); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 5; font: 13px var(--nf-body); text-transform: none; white-space: nowrap; padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.lg:hover::after { opacity: 1; transition-delay: 1s; }
+/* Dual degree: both school logos feed one node, like "with Payramid" */
+.wts li.dual { gap: 0; }
+.link-edge { flex: none; width: 16px; height: 1.5px; background: var(--accent); opacity: .5; }
+.dual .vn { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--bg); transition: border-color .4s, background .4s; }
+[data-lit].vn { border-color: var(--accent); background: var(--accent); }
+.dual-label { padding: 0 8px; color: var(--text); font-weight: 700; white-space: nowrap; }
+.sub-wts { margin-top: 10px; gap: 8px; }
+.sub-wts li { padding-left: 14px; }
+.lg:focus-visible::after { opacity: 1; }
+
+/* Experience and projects */
+.rows { display: flex; flex-direction: column; gap: clamp(5rem, 9vw, 6.5rem); }
+.node { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--accent-soft); transition: border-color .4s, background .4s; }
+.logo { width: 34px; height: 34px; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; opacity: .45; transition: opacity .4s; }
+[data-lit].node { border-color: var(--accent); background: linear-gradient(var(--accent-bg-strong), var(--accent-bg-strong)), var(--bg); }
+[data-lit].node .logo { opacity: 1; }
+.dot { width: 16px; height: 16px; margin-top: 6px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--bg); transition: border-color .4s, background .4s, box-shadow .5s; }
+[data-lit].dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px var(--accent-bg-strong); }
+.year { margin-top: 8px; font: 13px var(--nf-mono); color: var(--subtle); background: var(--bg); padding-inline: 4px; }
+/* Spacing follows the live Experience section: name, role, dates, then a clear gap before the lines */
+.body { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; min-width: 0; }
+.body h3 { font: 600 22px/1.25 var(--nf-display); text-transform: lowercase; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.left.body h3 { justify-content: flex-end; }
+.body h3 a { text-decoration: none; }
+.body h3 a:hover { color: var(--accent); }
+.body .role { font: 17px/1.4 var(--nf-body); text-transform: lowercase; color: var(--text); }
+.body .ctx, .body .dates { font: 14px var(--nf-mono); color: var(--subtle); }
+.body .ctx { text-transform: lowercase; }
+.body .hook { color: var(--text); font-size: 16.5px; line-height: 1.45; }
+.lines { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; font-size: 15.5px; line-height: 1.5; letter-spacing: -.015em; word-spacing: -.12em; color: color-mix(in srgb, var(--text) 72%, var(--bg)); }
+/* Company name sits on its own row so the node's underline has room before the role */
+.body h3:has([data-org]) { padding-bottom: 12px; }
+/* A project's hook is its core idea: a filled diamond node and italic text, set apart from the name */
+.core { display: flex; align-items: baseline; gap: 10px; font: italic 16.5px/1.45 var(--nf-body); color: var(--accent-soft); }
+.left .core { flex-direction: row-reverse; }
+.cn { flex: none; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg) translateY(-2px); box-shadow: 0 0 0 3px var(--accent-bg-strong); }
+.stack { margin-top: 22px; }
+.stack b { display: block; font: 600 15px var(--nf-display); text-transform: lowercase; color: var(--text); }
+.lines strong { color: var(--text); font-weight: 700; }
+.status-dot { font: 13px var(--nf-mono); color: var(--ok); text-transform: lowercase; display: inline-flex; align-items: center; gap: 5px; font-weight: 400; }
+.status-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* ls-style lists: plain words in a loose grid, no boxes, no separators */
+.ls { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font: 14px var(--nf-mono); color: var(--muted); text-transform: lowercase; }
+.left .ls, .lane.l .ls { justify-content: flex-end; }
+.shot { padding-top: 8px; min-width: 0; }
+.shot img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+.more { display: flex; justify-content: center; margin-top: 56px; }
+.more .nb { background: var(--bg); padding-inline: 10px; }
+
+/* Skills: two mirrored rails */
+.split { display: grid; grid-template-columns: minmax(0,1fr) var(--rail) minmax(0,1fr); row-gap: 36px; padding-block: 56px; }
+.split .lane { display: contents; }
+.unit { display: grid; column-gap: 14px; align-items: start; grid-row: var(--r); }
+.lane.l .unit { grid-column: 1; grid-template-columns: minmax(0,1fr) 24px; text-align: right; }
+.lane.r .unit { grid-column: 3; grid-template-columns: 24px minmax(0,1fr); }
+.lane.l .unit .snode { grid-column: 2; grid-row: 1; }
+.lane.l .unit .txt { grid-column: 1; grid-row: 1; }
+.snode { justify-self: center; margin-top: 5px; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--bg); transition: border-color .4s, background .4s, box-shadow .5s; }
+[data-lit].snode { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg-strong); }
+.unit h3 { font: 700 17px var(--nf-display); text-transform: lowercase; }
+/* Category nodes are buttons: click to filter Skills and Projects to that category */
+button.snode { appearance: none; padding: 0; font: inherit; cursor: pointer; }
+button.snode:hover { border-color: var(--accent); }
+button.snode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Filtered: the one category sits on the center line, its skills to the right */
+.lane.c .unit { grid-column: 2 / 4; grid-template-columns: var(--rail) minmax(0,1fr); }
+/* The network draws as you scroll: each node, and the information it carries, appears only when the
+   trace reaches it (data-lit). A filter redraw retracts and redraws them the same way. */
+:is(.lnode, .node, .dot, .snode, .via) { transition: opacity .4s, transform .45s, border-color .4s, color .4s, background .4s, box-shadow .6s; }
+:is(.lnode, .node, .dot, .snode, .via):not([data-lit]) { opacity: 0; transform: scale(.6); }
+:is(.titles, .row .body, .row .shot, .row .year, .unit h3, .feeds-label, .wts li, [data-branch] > b, .lines > li, [data-reveal]) { transition: opacity .45s, transform .5s; }
+.lhead:has(> .lnode:not([data-lit])) .titles,
+.row:has(> .rail > [data-node]:not([data-lit])) :is(.body, .shot, .year),
+.unit:has(> .snode:not([data-lit])) :is(h3, .feeds-label),
+.wts li:has(> :is(.sd, .lg):not([data-lit])),
+[data-branch]:not([data-lit]) > b,
+.lines > [data-branch]:not([data-lit]),
+[data-reveal]:not([data-lit]) { opacity: 0; transform: translateY(10px); }
+/* While the engine measures the layout to route the traces, those offsets are off */
+.board.measuring :is(.lnode, .node, .dot, .snode, .via, .titles, .row .body, .row .shot, .row .year, .unit h3, .feeds-label, .wts li, [data-branch] > b, .lines > li, [data-reveal]) { transform: none !important; transition: none !important; }
+/* Filtered: the projects a category feeds, as links off its node, and why each row was picked */
+.feeds-label { margin-top: 22px; font: 13px var(--nf-mono); color: var(--subtle); text-transform: lowercase; }
+.feeds { margin-top: 8px; }
+.feeds a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
+.feeds a:hover { text-decoration-color: var(--accent); }
+.matched { font: 13px var(--nf-mono); color: var(--accent); }
+/* The filter's way back */
+.clear { appearance: none; border: 1px solid var(--accent); border-radius: 999px; background: var(--bg); color: var(--accent); font: 13px var(--nf-mono); text-transform: lowercase; cursor: pointer; transition: opacity .45s, transform .5s, background .2s; }
+.clear { margin-left: 10px; padding: 1px 9px; }
+.clear:hover { background: var(--accent-bg-strong); }
+.clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#projects .eyebrow .filt { color: var(--accent); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Contact: centered on the line, like Experience */
+.lhead.center { flex-direction: column; text-align: center; gap: 10px; }
+.lhead.center .titles { align-items: center; }
+.contact-body { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
+.contact-body p { color: var(--muted); max-width: 52ch; }
+.contact-body .nbs { justify-content: center; }
+.contact-body .socials { display: none; }
+.channel { font: 14px var(--nf-mono); letter-spacing: .08em; color: var(--subtle); text-transform: lowercase; }
+.channel span { color: var(--accent); margin-left: 6px; }
+
+/* Footer */
+.foot { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-block: 140px 48px; font: 14px var(--nf-mono); color: var(--subtle); text-align: center; }
+.foot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--accent); margin-bottom: 14px; opacity: .7; }
+
+/* The @: the memory cell, sticky inside its own track so it rides the memory line without lag */
+.memtrack { position: absolute; width: 52px; z-index: 3; pointer-events: none; }
+/* --slide: near the page bottom the engine moves the @ below mid-screen so it lands on Contact */
+.memcell { position: sticky; top: calc(50vh - 26px + var(--slide, 0px)); width: 52px; pointer-events: auto; }
+.memcell .at { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--accent); background: linear-gradient(var(--accent-bg-strong), var(--accent-bg-strong)), var(--bg); color: var(--accent-soft); font: 700 20px var(--nf-mono); box-shadow: 0 0 0 6px var(--accent-bg); }
+.memcell .at::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; padding: 2px; background: conic-gradient(from var(--ang), transparent 0turn .5turn, var(--accent-soft) .8turn, var(--accent) .92turn, transparent .99turn); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; opacity: 0; pointer-events: none; }
+.memcell.parked .at::before { animation: lap 2.4s cubic-bezier(.65,0,.35,1) 1; }
+@keyframes lap { 0% { opacity: 0; --ang: 0deg; } 10% { opacity: 1; } 55% { opacity: 1; --ang: 360deg; } 100% { opacity: 0; --ang: 720deg; } }
+/* What the memory last stored, beside the node. Keyboard focus anywhere in the hub opens it; a tap's
+   focus on the @ doesn't, or the contacts would stay open after the tap that closes it. */
+.readout { position: absolute; right: calc(100% + 14px); top: 26px; transform: translateY(-50%); font: 13px var(--nf-mono); color: var(--muted); white-space: nowrap; padding: 5px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 60%, transparent); border: 1px solid var(--border-strong); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); transition: opacity .2s; text-transform: lowercase; text-shadow: none; }
+.memcell:is(.parked, .hover, :has(:focus-visible), .open) .readout { opacity: 0; }
+.memcell .at { cursor: pointer; padding: 0; appearance: none; }
+.memcell .at:focus-visible { outline: 2px solid var(--accent); outline-offset: 9px; }
+/* The @ pings while the projects it hasn't shown you yet are waiting */
+.memcell.changed .at { animation: ping-at 1.4s ease-out infinite; }
+@keyframes ping-at { from { box-shadow: 0 0 0 6px var(--accent-bg), 0 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent); } to { box-shadow: 0 0 0 6px var(--accent-bg), 0 0 0 16px transparent; } }
+
+/* Sections fan up the memory line from the @. Hidden ones are also out of the tab order. */
+.memcell .secs { position: absolute; bottom: 100%; left: calc(50% - 7px); display: flex; flex-direction: column; width: max-content; padding-bottom: 13px; pointer-events: none; visibility: hidden; transition: visibility 0s .35s; }
+.memcell .secs::before { content: ""; position: absolute; left: 7px; bottom: 0; top: 14px; width: 1.5px; margin-left: -.75px; background: var(--accent); opacity: .6; transform: scaleY(0); transform-origin: bottom; transition: transform .45s; }
+.memcell .secs::after { content: ""; position: absolute; inset: 0 0 -26px; z-index: -1; }
+.memcell .secs a { position: relative; display: grid; grid-template-columns: 14px 1fr; align-items: center; gap: 12px; height: 28px; opacity: 0; transform: translateY(10px) scale(.6); transition: opacity .3s, transform .35s; }
+.memcell .secs a::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--accent-soft); background: var(--bg); transition: background .2s, box-shadow .2s; }
+.memcell .secs a span { font: 13px var(--nf-mono); color: var(--muted); white-space: nowrap; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--bg) 75%, transparent); transition: color .2s; }
+.memcell .secs a:is(:hover, :focus-visible)::before { background: var(--accent-bg-strong); }
+.memcell .secs a:is(:hover, :focus-visible) span, .memcell .secs a[aria-current="true"] span { color: var(--text); }
+.memcell .secs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.memcell .secs a[aria-current="true"]::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg-strong); }
+.memcell .secs a.changed::before { border-color: var(--accent); animation: ping 1.4s ease-out infinite; }
+@keyframes ping { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } to { box-shadow: 0 0 0 8px transparent; } }
+.memcell:is(.hover, .open) .secs { pointer-events: auto; visibility: visible; transition: visibility 0s; }
+.memcell:is(.hover, .open) .secs::before { transform: scaleY(1); }
+.memcell:is(.hover, .open) .secs a { opacity: 1; transform: none; }
+.memcell:is(.hover, .open) .secs a:nth-last-child(2) { transition-delay: .04s; }
+.memcell:is(.hover, .open) .secs a:nth-last-child(3) { transition-delay: .08s; }
+.memcell:is(.hover, .open) .secs a:nth-last-child(4) { transition-delay: .12s; }
+.memcell:is(.hover, .open) .secs a:nth-last-child(5) { transition-delay: .16s; }
+.memcell:is(.hover, .open) .secs a:nth-last-child(6) { transition-delay: .2s; }
+
+/* The theme node hangs off the @'s right side, away from the section labels and the readout */
+.memcell .theme-node { position: absolute; left: calc(100% + 14px); top: 11px; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--bg); color: var(--accent-soft); cursor: pointer; opacity: 0; transform: translateX(-8px) scale(.7); visibility: hidden; transition: opacity .3s, transform .35s, background .2s, visibility 0s .35s; }
+.memcell .theme-node::after { content: ""; position: absolute; right: 100%; top: 50%; width: 15px; height: 1.5px; margin-top: -.75px; background: var(--accent); opacity: .6; }
+.memcell .theme-node svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.memcell .theme-node:is(:hover, :focus-visible) { background: var(--accent-bg-strong); }
+.memcell .theme-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.memcell:is(.hover, .open) .theme-node { opacity: 1; transform: none; visibility: visible; transition: opacity .3s, transform .35s, background .2s, visibility 0s; }
+.memcell .items { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 20px; }
+.memcell .items::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 20px; width: 1.5px; margin-left: -.75px; background: var(--accent); opacity: .6; transform: scaleY(0); transform-origin: top; transition: transform .45s; }
+.memcell .items a { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--bg); color: var(--muted); opacity: 0; transform: translateY(-8px) scale(.7); transition: opacity .3s, transform .35s, border-color .2s, color .2s; pointer-events: none; }
+.memcell .items svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.memcell:is(.parked, .hover, :has(:focus-visible), .open) .items::before { transform: scaleY(1); }
+.memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a { opacity: 1; transform: none; pointer-events: auto; border-color: var(--accent); color: var(--accent-soft); }
+.memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a:nth-child(2) { transition-delay: .08s; }
+.memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a:nth-child(3) { transition-delay: .16s; }
+/* At Contact the email button is right there, so the @ drops its email node */
+.memcell.parked .items .mail { display: none; }
+.memcell .items a:hover, .memcell .items a:focus-visible { background: var(--accent-bg-strong); }
+.memcell .items a::after { content: attr(data-label); position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); font: 13px var(--nf-mono); color: var(--text); background: var(--bg); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border-strong); white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.memcell .items a:hover::after, .memcell .items a:focus-visible::after { opacity: 1; }
+
+/* No top bar: the @ is the nav. Only the mark stays, at the top of the page. */
+.brand { display: inline-block; margin-bottom: 6px; font: 700 22px var(--nf-display); text-decoration: none; color: var(--text); }
+.brand span { color: var(--accent); }
+.board { padding-top: 22px; }
+.layer, .hero { scroll-margin-top: 24px; }
+/* The ⊕ gates on the memory line jump to their section */
+#trace .gate { pointer-events: auto; cursor: pointer; }
+#trace .gate.hid { pointer-events: none; }
+#trace .gate:hover circle { fill: var(--accent-bg-strong); }
+/* While the @ menu is open its section dots ride the line, so the gates step back */
+#trace .gate:not(.hid) { transition: opacity .25s; }
+body:has(.memcell:is(.hover, .open)) #trace .gate:not(.hid) { opacity: .15; }
+
+/* Archive (#/projects): the home page's project rows on a static network. Each block draws in
+   once when it first comes on screen (Archive.tsx sets data-lit), then stays. */
+.archive .back { margin: 6px 0 0 68px; }
+.archive .rows { margin-top: clamp(3.5rem, 7vw, 5rem); }
+.archive .row { position: relative; }
+/* The center line: each row draws its stretch, down to the next row */
+.archive .row::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; bottom: calc(-1 * clamp(5rem, 9vw, 6.5rem)); width: 1.5px; margin-left: -.75px; background: var(--accent); opacity: .68; transform: scaleY(0); transform-origin: top; transition: transform 1s ease-out; }
+.archive .row:last-child::before { bottom: 0; }
+.archive .row[data-lit]::before { transform: scaleY(1); }
+/* Branches: a short edge from the line to each key point and to the stack, ending in a pad */
+.archive .body [data-branch] { position: relative; }
+.archive .body [data-branch]::before, .archive .body [data-branch]::after { content: ""; position: absolute; transition: opacity .45s; }
+.archive .body [data-branch]::before { top: .75em; width: calc(var(--rail) / 2 - 12px); height: 1.25px; background: var(--accent); opacity: .42; }
+.archive .body [data-branch]::after { top: calc(.75em - 3.5px); width: 7px; height: 7px; box-sizing: border-box; border-radius: 50%; border: 1.3px solid var(--accent); background: var(--bg); opacity: .7; }
+.archive .right.body [data-branch]::before { right: calc(100% + 12px); }
+.archive .right.body [data-branch]::after { right: calc(100% + 5px); }
+.archive .left.body [data-branch]::before { left: calc(100% + 12px); }
+.archive .left.body [data-branch]::after { left: calc(100% + 5px); }
+.archive .body [data-branch]:not([data-lit])::before, .archive .body [data-branch]:not([data-lit])::after { opacity: 0; }
+
+/* Phones: one column, the line runs down the left, no memory line */
+@media (max-width: 760px) {
+  :root { --rail: 64px; }
+  .hero { grid-template-columns: 1fr; padding-block: 40px 24px; gap: 32px; }
+  .portrait { width: min(68vw, 280px) !important; height: auto !important; justify-self: center; }
+  .portrait img { aspect-ratio: 4/5; height: auto; }
+  .lhead { margin-bottom: 40px; padding-left: 6px; }
+  .row { grid-template-columns: var(--rail) minmax(0,1fr); row-gap: 20px; }
+  .row .rail { grid-column: 1; }
+  .row .left, .row .right { grid-column: 2; text-align: left; }
+  .left.body h3, .left .ls { justify-content: flex-start; }
+  .row.about .facts { grid-row: 2; }
+  .row .shot { grid-row: 1; }
+  .row .shot + .body, .row .body:has(+ .shot) { grid-row: 2; }
+  .awards { grid-template-columns: 1fr; }
+  .via { grid-column: 1; grid-row: auto; padding-left: 0; }
+  .split { grid-template-columns: 1fr; padding-block: 24px; }
+  .unit, .lane.l .unit, .lane.r .unit, .lane.c .unit { grid-column: 1; grid-row: auto; grid-template-columns: var(--rail) minmax(0,1fr); column-gap: 0; text-align: left; }
+  .lane.l .unit .snode { grid-column: 1; }
+  .lane.l .unit .txt { grid-column: 2; }
+  .lane.l .wts li, .left .wts li { flex-direction: row; padding-left: 18px; padding-right: 0; }
+  .about-left { align-items: flex-start; }
+  .lhead.center { flex-direction: row; text-align: left; gap: 16px; }
+  .lhead.center .titles { align-items: flex-start; }
+  .contact-body { align-items: flex-start; text-align: left; padding-left: 74px; }
+  .contact-body .nbs { justify-content: flex-start; }
+  .contact-body .socials { display: flex; }
+  .channel { display: none; }
+  /* No memory line here: the @ is a fixed button bottom-right. Tap opens sections above it,
+     with theme and contact in one row to its left. */
+  .memcell { position: fixed; top: auto; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 30; }
+  .memcell .readout { display: none; }
+  /* The contacts hang off the theme node, which hangs off the @: one line runs through them into it,
+     and they appear in order outward from the @ */
+  .memcell .items::before { left: 20px; right: -14px; top: 50%; bottom: auto; width: auto; height: 1.5px; margin: -.75px 0 0; transform: scaleX(0); transform-origin: right; transition: transform .4s .08s; }
+  .memcell:is(.parked, .hover, :has(:focus-visible), .open) .items::before { transform: scaleX(1); }
+  .memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a:nth-child(3) { transition-delay: .14s; }
+  .memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a:nth-child(2) { transition-delay: .22s; }
+  .memcell:is(.parked, .hover, :has(:focus-visible), .open) .items a:nth-child(1) { transition-delay: .3s; }
+  .memcell .items { top: 50%; left: auto; right: calc(100% + 64px); transform: translateY(-50%); flex-direction: row; gap: 12px; padding: 0; }
+  .memcell .items a::after { display: none; }
+  .memcell .theme-node { top: 50%; margin-top: -15px; left: auto; right: calc(100% + 20px); }
+  .memcell .theme-node::after { right: auto; left: 100%; width: 20px; }
+  /* Labels flip to the left of the dots: the @ sits at the right edge here */
+  .memcell .secs { left: auto; right: calc(50% - 7px); }
+  .memcell .secs::before { left: auto; right: 6.25px; margin-left: 0; }
+  .memcell .secs a { grid-template-columns: 1fr 14px; }
+  .memcell .secs a::before { grid-column: 2; grid-row: 1; }
+  .memcell .secs a span { grid-column: 1; grid-row: 1; justify-self: end; background: var(--bg); }
+  /* Archive: the line runs down the left rail, so every branch reaches left */
+  .archive .row::before { left: calc(var(--rail) / 2); }
+  .archive .back { margin-left: 0; }
+  .archive .left.body [data-branch]::before { left: auto; right: calc(100% + 12px); }
+  .archive .left.body [data-branch]::after { left: auto; right: calc(100% + 5px); }
+}
+
+/* ---------- Project archive zigzag and project posts ---------- */
+.archive .zig-wrap { position: relative; margin-top: clamp(3.5rem, 7vw, 5rem); }
+.archive .zig-list { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0 0 2rem; }
+.archive .zig-trace { position: absolute; z-index: 0; top: 0; left: 0; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .45s; }
+.archive .zig-trace.measured { opacity: 1; }
+.archive .zig-trace path { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .68; }
+.archive .zig-trace circle { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
+.archive .zig-trace rect { fill: var(--bg); }
+.archive .zig-trace text { fill: var(--accent); font: 11px var(--nf-mono); }
+.archive .zig-item { position: relative; z-index: 1; width: min(820px, 76%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: start; margin: 0 0 clamp(4.5rem, 8vw, 6rem); opacity: 0; transform: translateY(10px); transition: opacity .45s, transform .5s; }
+.archive .zig-item[data-lit] { opacity: 1; transform: none; }
+.archive .zig-item[data-side="right"] { margin-left: auto; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.archive .zig-shot { grid-row: 1; grid-column: 2; margin: 4px 0 0; aspect-ratio: 16 / 10; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); overflow: hidden; position: relative; }
+.archive .zig-item[data-side="right"] .zig-shot { grid-column: 1; }
+.archive .zig-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.archive .zig-shot.no-image, .post-hero.no-image { display: grid; place-items: center; background: var(--accent-bg); }
+.zig-shot.no-image span, .post-hero.no-image span { font: 700 clamp(22px, 3vw, 30px) var(--nf-mono); color: var(--accent); opacity: .65; }
+.zig-shot.no-image small, .post-hero.no-image small { position: absolute; bottom: 6px; left: 10px; color: var(--subtle); font-size: 11px; }
+.archive .zig-copy { grid-row: 1; grid-column: 1; text-align: right; }
+.archive .zig-item[data-side="right"] .zig-copy { grid-column: 2; text-align: left; }
+.zig-copy h3 { margin: 0; font: 700 19px/1.3 var(--nf-mono); text-transform: lowercase; }
+.zig-copy h3 a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.zig-copy .dates { margin: 3px 0 0; color: var(--subtle); font-size: 13px; }
+.zig-status { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-size: 12px; text-transform: lowercase; }
+.zig-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.zig-status.ongoing { color: var(--accent-soft); }
+.zig-status.hold { color: var(--warn); }
+.zig-copy .lines { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; color: var(--muted); font-size: 15px; }
+.zig-copy .lines strong { color: var(--text); }
+.zig-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 18px; margin-top: 14px; }
+.zig-links .nb { text-decoration: none; }
+.zig-item[data-side="left"] .zig-links { flex-direction: row-reverse; }
+.zig-item[data-side="right"] .zig-links { justify-content: flex-start; }
+.post-board { min-height: 100vh; }
+.project-post { width: min(980px, 100%); margin: 0 auto; padding: 28px 0 0; }
+.post-back { margin-bottom: 28px; }
+.post-head .eyebrow { margin: 0; color: var(--subtle); font-size: 13px; letter-spacing: .08em; }
+.post-head h1 { margin: 4px 0 8px; font: 700 clamp(30px, 5vw, 46px)/1.08 var(--nf-mono); text-transform: lowercase; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; color: var(--subtle); font-size: 13px; }
+.post-hero { position: relative; margin: 28px 0 0; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.post-hero img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.post-grid { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 48px; margin-top: 36px; }
+.post-prose { min-width: 0; max-width: 66ch; color: var(--muted); }
+.post-prose p { line-height: 1.65; }
+.post-prose .post-lede { margin: 0; color: var(--text); font-size: 18px; }
+.post-prose h2 { display: flex; align-items: center; gap: 10px; margin: 32px 0 10px; color: var(--text); font: 700 18px var(--nf-mono); text-transform: lowercase; }
+.post-prose h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg-strong); }
+.post-highlights { display: grid; gap: 8px; margin: 0; padding: 0 0 0 4px; list-style: none; border-left: 1px solid var(--accent); }
+.post-highlights li { position: relative; padding-left: 22px; }
+.post-highlights li::before { content: ""; position: absolute; top: .78em; left: 0; width: 14px; height: 1px; background: var(--accent); opacity: .6; }
+.post-figure { margin: 28px 0; }
+.post-figure img { display: block; width: 100%; border: 1px solid var(--border); border-radius: 8px; }
+.post-figure figcaption { margin-top: 6px; color: var(--subtle); font-size: 13px; }
+.post-side { display: grid; align-content: start; gap: 22px; }
+.post-side b { display: block; color: var(--subtle); font-size: 13px; letter-spacing: .06em; text-transform: lowercase; }
+.post-tech { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 0; padding: 0; list-style: none; }
+.post-tech li { padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: 12px; }
+.post-links { display: grid; justify-items: start; gap: 8px; margin-top: 7px; }
+.post-links .nb { text-decoration: none; }
+.post-nav { display: flex; justify-content: space-between; gap: 18px; margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--border); }
+.post-nav .nb { max-width: 50%; text-decoration: none; }
+.post-nav .nb:last-child { margin-left: auto; }
+@media (max-width: 860px) {
+  .archive .zig-item, .archive .zig-item[data-side="right"] { width: 78%; grid-template-columns: minmax(0, 1fr); }
+  .archive .zig-item .zig-shot, .archive .zig-item[data-side="right"] .zig-shot { grid-column: 1; grid-row: 1; }
+  .archive .zig-item .zig-copy, .archive .zig-item[data-side="right"] .zig-copy { grid-column: 1; grid-row: 2; text-align: left; }
+  .archive .zig-links, .archive .zig-item[data-side="left"] .zig-links { justify-content: flex-start; flex-direction: row; }
+}
+@media (max-width: 760px) {
+  .post-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 543px) {
+  .archive .zig-list { padding-left: 40px; }
+  .archive .zig-item, .archive .zig-item[data-side="right"] { width: auto; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .archive .zig-item, .archive .zig-trace { transition: none; } }

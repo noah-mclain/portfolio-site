@@ -1,17 +1,15 @@
 import aastLogo from '@/assets/logos/aast.svg';
 import uonLogo from '@/assets/logos/uon.svg';
-import depiLogo from '@/assets/logos/depi.svg';
-import uabLogo from '@/assets/logos/uab.svg';
-import cmuLogo from '@/assets/logos/cmu.svg';
-import type { Award, Certification, EducationEntry, Language } from '@/types';
+import type { Award, EducationEntry } from '@/types';
 
 export const education: EducationEntry[] = [
   {
     degree: 'B.Sc. Computer Science (Dual Degree)',
-    institution: 'Arab Academy for Science, Technology & Maritime Transport',
-    partnerInstitution: 'University of Northampton',
+    schools: [
+      { name: 'Arab Academy for Science, Technology & Maritime Transport', url: 'https://aast.edu/en/', logo: aastLogo },
+      { name: 'University of Northampton', url: 'https://www.northampton.ac.uk/', logo: uonLogo },
+    ],
     major: 'Computer Science',
-    logos: [aastLogo, uonLogo],
     location: 'Cairo, Egypt',
     startDate: 'Sept 2022',
     endDate: 'June 2026',
@@ -22,11 +20,19 @@ export const education: EducationEntry[] = [
 
 export const awards: Award[] = [
   {
+    name: 'First Place, AI/ML Project Submission',
+    place: 1,
+    issuer: 'AASTMT',
+    description: 'First place for an AI/ML project submission at the Arab Academy for Science, Technology & Maritime Transport.',
+    source: 'https://aast.edu/en/',
+  },
+  {
     name: '3rd Place, Arab FinTech Challenge 2026',
     place: 3,
     issuer: 'Jordan FinTech Festival · Jordan · Sept 2026',
     description:
       'Represented Egypt with support from the Central Bank of Egypt (CBE) in the regional competition organized by GIE.',
+    via: 'Payramid',
     source: 'https://www.linkedin.com/posts/fintecharab_arifintech-fintecharab-arabfintechchallenge-activity-7508907901780967424-L328',
   },
   {
@@ -35,19 +41,7 @@ export const awards: Award[] = [
     issuer: 'FinTech Egypt · Central Bank of Egypt · Sept 2026',
     description:
       'Won with Payramid as part of a team sponsored by SAIB Bank, earning a place to represent Egypt at the Arab FinTech Challenge.',
+    via: 'Payramid',
     source: 'https://fintech-egypt.com/news/news_details.php?id=214',
   },
-];
-
-export const certifications: Certification[] = [
-  { name: 'Microsoft ML Engineer Course', issuer: 'DEPI (Digital Egypt Pioneers Initiative)', logo: depiLogo },
-  { name: 'AI & Machine Learning Course', issuer: 'Universitat Autònoma de Barcelona', logo: uabLogo },
-  { name: 'First Place, AI/ML Project Submission', issuer: 'AASTMT', logo: aastLogo },
-  { name: 'Computer Science Camp', issuer: 'Carnegie Mellon University', logo: cmuLogo },
-];
-
-export const languages: Language[] = [
-  { name: 'Arabic', proficiency: 'Native' },
-  { name: 'English', proficiency: 'Fluent' },
-  { name: 'Spanish', proficiency: 'Intermediate' },
 ];
