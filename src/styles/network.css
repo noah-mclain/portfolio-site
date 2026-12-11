@@ -434,6 +434,7 @@ body:has(.memcell:is(.hover, .open)) #trace .gate:not(.hid) { opacity: .15; }
 .post-grid { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 48px; margin-top: 36px; }
 .post-prose { min-width: 0; max-width: 66ch; color: var(--muted); }
 .post-prose p { line-height: 1.65; }
+.post-section p + p { margin-top: 14px; }
 .post-prose .post-lede { margin: 0; color: var(--text); font-size: 18px; }
 .post-prose h2 { display: flex; align-items: center; gap: 10px; margin: 32px 0 10px; color: var(--text); font: 700 18px var(--nf-mono); text-transform: lowercase; }
 .post-prose h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg-strong); }

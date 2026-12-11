@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { projects, slug } from '@/data/projects';
+import { hasPost, projects, slug } from '@/data/projects';
 import { useTheme } from '@/hooks/useTheme';
 import '@/styles/network.css';
 import { LayerHead, NodeLink, SiteFoot, rich, span } from './parts';
@@ -164,12 +164,12 @@ export function Archive() {
                 {p.image ? <img src={p.image} alt={`${p.name} preview`} loading="lazy" /> : <><span>{p.name.split(/\s+/).map((part) => part[0]).join('')}</span><small>no interface · ran in a camera window</small></>}
               </figure>
               <div className="zig-copy">
-                <h3><a href={`#/projects/${slug(p.name)}`}>{p.name}</a></h3>
+                <h3>{hasPost(p) ? <a href={`#/projects/${slug(p.name)}`}>{p.name}</a> : p.name}</h3>
                 <p className="dates">{span(p.period)}</p>
                 {p.status && <span className={`zig-status ${p.status === 'ongoing' ? 'ongoing' : p.status === 'on-hold' ? 'hold' : ''}`}>{p.status.replace('-', ' ')}</span>}
                 <ul className="lines">{p.keyPoints.map((point) => <li key={point}>{rich(point)}</li>)}</ul>
                 <div className="zig-links">
-                  <NodeLink href={`#/projects/${slug(p.name)}`}>write-up</NodeLink>
+                  {hasPost(p) && <NodeLink href={`#/projects/${slug(p.name)}`}>write-up</NodeLink>}
                   {p.repo && <NodeLink href={p.repo} target="_blank" rel="noopener">github</NodeLink>}
                   {p.site && <NodeLink href={p.site} target="_blank" rel="noopener">site</NodeLink>}
                 </div>

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Archive } from '@/components/network/Archive';
 import { Home } from '@/components/network/Home';
 import { ProjectPost } from '@/components/network/ProjectPost';
-import { projects, slug } from '@/data/projects';
+import { postProjects, slug } from '@/data/projects';
 
 // Decorative only, fetched and mounted once the main thread is idle so it
 // never competes with first paint.
@@ -41,7 +41,8 @@ export default function App() {
   const hash = useHashRoute();
   const match = hash.match(/^#\/projects\/(.*)$/);
   const projectSlug = match?.[1].replace(/\/$/, '');
-  const project = projectSlug ? projects.find((candidate) => slug(candidate.name) === projectSlug) : undefined;
+  // A project without a write-up has no page: its URL falls back to the archive.
+  const project = projectSlug ? postProjects.find((candidate) => slug(candidate.name) === projectSlug) : undefined;
   const isArchive = hash === '#/projects' || Boolean(match && !project);
   const isPost = Boolean(project);
 

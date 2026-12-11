@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { projects, slug } from '@/data/projects';
+import { postProjects, slug } from '@/data/projects';
 import { useTheme } from '@/hooks/useTheme';
 import type { Project } from '@/types';
 import '@/styles/network.css';
@@ -13,9 +13,9 @@ function Hero({ project }: { project: Project }) {
 
 export function ProjectPost({ project }: { project: Project }) {
   useTheme(); // apply the saved theme on a direct visit
-  const index = projects.indexOf(project);
-  const previous = projects[index - 1];
-  const next = projects[index + 1];
+  const index = postProjects.indexOf(project);
+  const previous = postProjects[index - 1];
+  const next = postProjects[index + 1];
   useEffect(() => {
     const priorTitle = document.title;
     document.title = `${project.name} · nada`;
@@ -39,7 +39,11 @@ export function ProjectPost({ project }: { project: Project }) {
             <h2>What I built</h2>
             <ul className="post-highlights">{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
             {project.gallery?.map((item) => <figure className="post-figure" key={item.src}><img src={item.src} alt={`${project.name}: ${item.caption}`} loading="lazy" /><figcaption>{item.caption}</figcaption></figure>)}
-            {project.writeup?.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+            {project.writeup?.map((section, i) => <section className="post-section" key={section.heading ?? i}>
+              {section.heading && <h2>{section.heading}</h2>}
+              {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.figures?.map((item) => <figure className="post-figure" key={item.src}><img src={item.src} alt={`${project.name}: ${item.caption}`} loading="lazy" /><figcaption>{item.caption}</figcaption></figure>)}
+            </section>)}
           </article>
           <aside className="post-side">
             <section><b>Stack</b><ul className="post-tech">{project.tech.map((tech) => <li key={tech}>{tech}</li>)}</ul></section>

@@ -60,8 +60,15 @@ export interface Project {
   site?: string;
   /** Additional figures shown in the project write-up. */
   gallery?: { src: string; caption: string }[];
-  /** Optional project-specific write-up paragraphs. */
-  writeup?: string[];
+  /** The write-up post. A project without sections has no post page or link. */
+  writeup?: PostSection[];
+}
+
+export interface PostSection {
+  heading?: string;
+  paragraphs: string[];
+  /** Figures shown after this section's paragraphs. */
+  figures?: { src: string; caption: string }[];
 }
 
 export interface ExperienceEntry {
