@@ -299,19 +299,46 @@ export const projects: Project[] = [
     name: 'Trivia Game',
     tagline: 'Real-time multiplayer trivia',
     hook: 'Real-time multiplayer trivia.',
-    period: 'Apr 2024 – Feb 2025',
+    period: 'Apr – May 2024',
     description:
-      'A JavaFX trivia game with single-player and real-time multiplayer modes: hosted rooms, live chat with typing indicators, audio cues, and scores synced through an AWS-hosted database.',
+      'An Advanced Programming course project, built by a team of four: a JavaFX trivia game with single-player and multiplayer rooms, backed by a MySQL database on AWS.',
     highlights: [
-      'Real-time multiplayer rooms backed by a shared AWS database',
-      'Waiting room with live chat, typing indicators, and sound design',
+      'Multiplayer rooms through a shared MySQL database on Amazon RDS',
+      'Built most of the JavaFX screens and styling, and got hosting a game working',
     ],
-    keyPoints: ['Real-time **multiplayer rooms** backed by a shared **AWS** database', 'Waiting room with **live chat** and typing indicators'],
+    keyPoints: ['**Multiplayer rooms** through a shared **MySQL** database on **AWS**', 'Most of the **JavaFX** screens, and hosting a game'],
     tech: ['Java', 'JavaFX', 'AWS', 'SQL'],
     skills: ['Java', 'AWS', 'SQL'],
     status: 'shipped',
     image: triviaGame,
     repo: 'https://github.com/noah-mclain/trivia_game',
+    writeup: [
+      {
+        heading: 'The course',
+        paragraphs: [
+          'This was for our Advanced Programming course, where we were learning Java and JavaFX. We were a team of four, and we built a trivia game you can play alone or with friends.',
+        ],
+      },
+      {
+        heading: 'How it plays',
+        paragraphs: [
+          'You sign up or log in, then pick single-player or multiplayer. In single-player you choose a genre and answer questions against a countdown. In multiplayer one player hosts a room and picks the category, and the others join it. Their games check the room every couple of seconds and start when the host does. The waiting room has a chat with typing notices, and there are sound effects throughout.',
+          'Accounts, rooms, questions and scores all live in a MySQL database on Amazon RDS, which is how players on different machines end up in the same game. It ran on our university’s free student tier, and the database has since been shut down.',
+        ],
+      },
+      {
+        heading: 'My part',
+        paragraphs: [
+          'I built most of the interface: the login, player-select, genre-select, waiting-room, question and score screens, with the styling and colours to match. I also added the questions and got hosting a multiplayer game working, right at the end.',
+        ],
+      },
+      {
+        heading: 'Looking back',
+        paragraphs: [
+          'The database address and password sat right in the code. That was fine for a class project on a database that no longer exists, but it is the first thing I would change today.',
+        ],
+      },
+    ],
   },
   {
     name: 'SCLPL Editor',
@@ -319,18 +346,44 @@ export const projects: Project[] = [
     hook: 'We built our own programming language, then an editor for it.',
     period: 'Nov 2024 – Feb 2025',
     description:
-      'A full lexical and syntax analysis pipeline supporting a custom toy language (SCLPL) for educational tooling. Multi-tab IDE with automatic language recognition and syntax highlighting.',
+      'A Structure of Programming Languages course project, built by a team of four: our own small language, SCLPL, with a lexer and parser written from scratch and a multi-tab editor that draws the syntax tree.',
     highlights: [
-      'Hand-rolled lexer and parser for the SCLPL language',
-      'Multi-tab editor with syntax highlighting and AST visualization',
+      'Lexer and parser for SCLPL written from scratch, with no parsing library',
+      'Multi-tab editor with syntax highlighting that draws each file’s syntax tree',
     ],
     keyPoints: ['Hand-rolled **lexer** and **parser** for the SCLPL language', 'Multi-tab editor with **syntax highlighting** and AST views'],
     tech: ['Python', 'Tkinter', 'Pillow', 'Graphviz', 'Pytest'],
     skills: ['Python', 'Problem Solving'],
     status: 'shipped',
     image: sclplEditor,
-    gallery: [{ src: sclplAst, caption: 'The syntax tree the editor draws for a parsed file.' }],
     repo: 'https://github.com/catsdisownedz/Text-Editor',
+    writeup: [
+      {
+        heading: 'The course',
+        paragraphs: [
+          'This was for our Structure of Programming Languages course. We were a team of four, and instead of only studying how languages are read, we made a small one, SCLPL (said like “scalpel”), and an editor to write it in.',
+        ],
+      },
+      {
+        heading: 'The language',
+        paragraphs: [
+          'SCLPL has ints, chars, strings and arrays, assignments including compound ones like +=, arithmetic, while and for loops, conditions, and increments. We wrote its grammar out in BNF first, then built the pipeline from scratch with no parsing library: a lexer that breaks the text into tokens, and a parser that checks them against the grammar and builds a syntax tree.',
+        ],
+      },
+      {
+        heading: 'My part',
+        paragraphs: [
+          'I wrote the parser and the syntax tree, including drawing the tree as an image with Graphviz, so you can see exactly how the editor read your code. I also worked on how the editor handles its tabs.',
+        ],
+        figures: [{ src: sclplAst, caption: 'The syntax tree the editor draws for a parsed file.' }],
+      },
+      {
+        heading: 'The editor',
+        paragraphs: [
+          'The editor is a Tkinter desktop app with tabs, syntax highlighting, a word and line counter, and a run button that parses the file and draws its tree. Pytest tests cover the lexer and parser. We planned for it to detect other languages on its own too, but that only got as far as a placeholder.',
+        ],
+      },
+    ],
   },
   {
     name: 'OverClocked',
@@ -338,34 +391,82 @@ export const projects: Project[] = [
     hook: 'Know what your machine is really doing.',
     period: 'Dec 2024 – Feb 2025',
     description:
-      'A cross-platform system monitoring tool that captures hardware and software performance metrics with logging and visualization. Containerized for repeatable deployment.',
+      'An Operating Systems course project, built as a pair: Bash scripts that collect system metrics into SQLite, with reports, live graphs and a Zenity GUI. Runs in Docker on Linux.',
     highlights: [
-      'Cross-platform metric collection (Ubuntu + macOS)',
-      'Containerized with Docker for repeatable deployment',
+      'Metric collection scripts for Linux and macOS, stored in SQLite',
+      'Docker image works on Linux; the macOS version never fully worked in Docker',
     ],
-    keyPoints: ['Cross-platform **metric collection** on Ubuntu and macOS', 'Containerized with **Docker** for repeatable deployment'],
+    keyPoints: ['**Metric collection** in **Bash** for Linux and macOS, stored in **SQLite**', 'Reports, **live graphs** and a **Zenity** GUI, in **Docker** on Linux'],
     tech: ['Bash', 'Python', 'Zenity', 'Docker'],
     skills: ['Python', 'Linux', 'Docker'],
     status: 'shipped',
     image: overclocked,
     repo: 'https://github.com/noah-mclain/OverClocked',
+    writeup: [
+      {
+        heading: 'The course',
+        paragraphs: [
+          'OverClocked was a pair project for our Operating Systems course: a tool that watches what your machine is doing and reports on it.',
+        ],
+      },
+      {
+        heading: 'What it does',
+        paragraphs: [
+          'Bash scripts read the system every ten seconds: CPU use and temperature, RAM, disk space, GPU, network traffic sent and received, and the average time processes wait. Each reading goes into a SQLite database. From there it can draw live graphs and generate HTML and Markdown reports, and a set of Zenity dialogs gives it a simple GUI.',
+          'The chart at the top of this page uses real readings from OverClocked’s database on 22 December 2024, redrawn in this site’s colours.',
+        ],
+      },
+      {
+        heading: 'My part',
+        paragraphs: [
+          'I wrote most of it: the Linux and macOS collection scripts, the SQLite storage, the report generation, the live graph and the Zenity GUI. My partner added the alerts, the GPU graphs and parts of the database and graphing code.',
+        ],
+      },
+      {
+        heading: 'Docker',
+        paragraphs: [
+          'We packaged it in Docker so it would run the same way anywhere. On Linux it does. macOS never fully worked, because running macOS tooling inside a container was far more painful than we expected.',
+        ],
+      },
+    ],
   },
   {
     name: 'Oribu',
     tagline: 'AI-powered facial recognition',
-    hook: 'A Siamese network that spots flagged faces and raises the alarm.',
-    period: 'Jan – Jul 2023',
+    hook: 'A Siamese network that looks for wanted faces on a webcam.',
+    period: 'Jan – Feb 2023',
     description:
-      'My first ever project: a facial recognition system built around a Siamese Neural Network for criminal detection. Uses contrastive loss for high-accuracy one-shot face verification with real-time SMS alerts.',
+      'My first ever project, built by a team of six: a webcam face recognition system that compares faces against a set of wanted people with a Siamese network, and can text an alert.',
     highlights: [
-      'One-shot face verification with contrastive Siamese architecture',
-      'Real-time recognition pipeline with Twilio SMS alerts on match',
+      'Siamese network comparing a webcam face against each wanted person',
+      'Twilio SMS alerts, sent by hand; they were never wired to a match',
     ],
-    keyPoints: ['One-shot **face verification** with a contrastive Siamese network', 'Real-time recognition with **Twilio SMS** alerts on a match'],
-    tech: ['Python', 'OpenCV', 'Siamese NN', 'Twilio API'],
+    keyPoints: ['**Siamese network** comparing webcam faces against a wanted list', '**Twilio SMS** alerts, triggered by hand'],
+    tech: ['Python', 'TensorFlow', 'OpenCV', 'Kivy', 'Twilio API'],
     skills: ['Python', 'Computer Vision', 'Deep Learning', 'OpenCV'],
     status: 'shipped',
     repo: 'https://github.com/catsdisownedz/Oribu',
+    writeup: [
+      {
+        heading: 'My first project',
+        paragraphs: [
+          'Oribu was my first ever project, a course project at AAST built by a team of six. The idea: a camera that watches faces and recognises anyone on a list of wanted people.',
+        ],
+      },
+      {
+        heading: 'How it works',
+        paragraphs: [
+          'It first detects a face on the webcam and saves a few shots of it. Those shots are then compared with each wanted person’s photos by a Siamese network: two copies of the same convolutional network turn each image into features, and the model judges from the distance between them whether the two faces match. If nobody matches, the shots are deleted. If someone does, they are saved to that person’s folder.',
+          'We built it in TensorFlow and OpenCV. We did measure how well it matched faces, but I don’t remember the numbers and they are not in the repo, so I won’t guess at them.',
+        ],
+      },
+      {
+        heading: 'My part',
+        paragraphs: [
+          'I wrote the image collection and the split into training and test data, and the small Kivy app that shows an alert. The alert could also go out as a text message through Twilio, and it did send, but we triggered it by hand: the app was never connected to an actual match.',
+        ],
+      },
+    ],
   },
 ];
 
