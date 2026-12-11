@@ -25,7 +25,7 @@ export function NodeLink({ primary, children, className = '', ...rest }: AnchorH
 export function LogoNode({ name, url, logo }: { name: string; url?: string; logo?: string }) {
   return (
     <a className="lg" href={url} target="_blank" rel="noopener" data-name={name}>
-      {logo && <span className="logo" style={vars({ '--logo': `url('${logo}')` })} />}
+      {logo && <span className="logo" style={vars({ '--logo': `url("${logo}")` })} />}
     </a>
   );
 }
@@ -36,8 +36,8 @@ export function LayerHead({ node, eyebrow, title, className = '', end }: { node:
     <div className={`lhead ${className}`.trim()} data-head="" data-end={end ? '' : undefined}>
       <span className="lnode">{node}</span>
       <div className="titles">
-        <p className="eyebrow lc">{eyebrow}</p>
-        <h2 className="lc">{title}</h2>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 >{title}</h2>
       </div>
     </div>
   );
@@ -57,7 +57,7 @@ export function Weight({ children, w }: { children: ReactNode; w?: number }) {
 export function SiteFoot() {
   return (
     <footer className="foot" data-reveal="">
-      <p className="lc">© {new Date().getFullYear()} {profile.fullName}</p>
+      <p >© {new Date().getFullYear()} {profile.fullName}</p>
       <p>Built with React, TypeScript &amp; a lot of coffee.</p>
     </footer>
   );

@@ -46,13 +46,14 @@ export function Row({ p, i, cat }: { p: Project; i: number; cat: SkillTag | null
           {p.status && <span className="status-dot">{p.status.replace('-', ' ')}</span>}
         </h3>
         <p className="core"><span className="cn" aria-hidden="true" /><span>{p.hook ?? p.tagline}</span></p>
-        {cat && <p className="matched lc">matched: {matchedSkills(p, cat).slice(0, 3).join(' · ')}</p>}
-        <p className="dates lc">{span(p.period)}</p>
+        {cat && <p className="matched">matched: {matchedSkills(p, cat).slice(0, 3).join(' · ')}</p>}
+        <p className="dates">{span(p.period)}</p>
         <ul className="lines">{p.keyPoints.map((l) => <li key={l} data-branch="">{rich(l)}</li>)}</ul>
-        <div className="stack" data-branch="">
-          <b>Stack</b>
+        {/* Open by default: the stack is what a skimming reader looks for. Clicking the label folds it away. */}
+        <details className="stack" data-branch="" open>
+          <summary><b>Stack</b></summary>
           <ul className="wts">{p.tech.map((t) => <li key={t}><span className="sd" /><span>{t}</span></li>)}</ul>
-        </div>
+        </details>
       </div>
     </li>
   );

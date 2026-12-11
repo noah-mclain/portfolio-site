@@ -29,10 +29,8 @@
 
 html, body { overflow-x: clip; }
 .board { color: var(--text); font-family: var(--nf-body); font-size: 16.5px; line-height: 1.6; }
-/* One rule for case: headings, names, labels, meta and controls are lowercase; sentences keep normal case. */
-.lc { text-transform: lowercase; }
-/* One rule for case: headings, names, labels, meta and controls are lowercase; sentences keep normal case. */
-.lc { text-transform: lowercase; }
+/* One rule for case: everything on the site displays lowercase. Source text keeps normal case. */
+body { text-transform: lowercase; }
 
 .board { position: relative; z-index: 1; max-width: 1104px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: 40px; }
 .board > :not(#trace):not(.memtrack) { position: relative; z-index: 1; }
@@ -52,7 +50,7 @@ html, body { overflow-x: clip; }
 #trace .rail { fill: none; stroke: var(--accent); stroke-width: 1.25; stroke-dasharray: 2 6; stroke-linecap: round; opacity: .4; }
 
 /* Node buttons: a pad, an edge, a label. Primary fills its pad. */
-.nb { display: inline-flex; align-items: center; text-decoration: none; font: 700 16px var(--nf-display); text-transform: lowercase; color: var(--text); cursor: pointer; background: none; border: 0; padding: 6px 0; }
+.nb { display: inline-flex; align-items: center; text-decoration: none; font: 700 16px var(--nf-display); color: var(--text); cursor: pointer; background: none; border: 0; padding: 6px 0; }
 .nb .nd { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--bg); transition: background .2s, box-shadow .3s; }
 .nb .ed { flex: none; width: 22px; height: 1.5px; background: var(--accent); opacity: .6; transform-origin: left; transition: transform .25s, opacity .25s; }
 .nb .lb { padding-left: 8px; transition: transform .25s; }
@@ -98,7 +96,7 @@ html, body { overflow-x: clip; }
 .about-left { display: flex; flex-direction: column; align-items: flex-end; gap: 44px; }
 .bio { font-size: 1.12em; line-height: 1.6; max-width: 40ch; padding-top: 2px; }
 .facts { display: flex; flex-direction: column; gap: 22px; padding-top: 2px; }
-.fact b, .award b { display: block; font: 700 16.5px/1.35 var(--nf-display); text-transform: lowercase; }
+.fact b, .award b { display: block; font: 700 16.5px/1.35 var(--nf-display); }
 /* Awards won with Payramid feed one sub-node beside them. The list's items sit directly on the grid
    so the node can span just their rows (--via-rows, set from the data). */
 .awards { display: grid; grid-template-columns: minmax(0,1fr) 150px; align-items: center; row-gap: 16px; margin-top: 14px; }
@@ -106,13 +104,13 @@ html, body { overflow-x: clip; }
 .award { grid-column: 1; }
 /* Room at the end of a Payramid award's title, so its edge always runs a little before the bus turns */
 .award[data-via] .wt-main { padding-right: 12px; }
-.via { grid-column: 2; grid-row: var(--via-rows, 1); align-self: center; display: inline-flex; align-items: center; gap: 8px; padding-left: 52px; text-decoration: none; font: 700 15px var(--nf-display); text-transform: lowercase; color: var(--text); }
+.via { grid-column: 2; grid-row: var(--via-rows, 1); align-self: center; display: inline-flex; align-items: center; gap: 8px; padding-left: 52px; text-decoration: none; font: 700 15px var(--nf-display); color: var(--text); }
 .via .vn { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--bg); transition: border-color .4s, background .4s, box-shadow .4s; }
 [data-lit].via .vn { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg-strong); }
 .via:hover { color: var(--accent); }
 .via small { display: block; font: 13px var(--nf-mono); color: var(--subtle); font-weight: 400; }
 /* Weights: a node fans out to sub-nodes, one edge each, like a dense layer. Edges are drawn in the SVG. */
-.wts { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; font: 15px/1.45 var(--nf-body); color: var(--muted); text-transform: lowercase; }
+.wts { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; font: 15px/1.45 var(--nf-body); color: var(--muted); }
 .wts li { display: flex; align-items: center; gap: 10px; padding-left: 18px; }
 .lane.l .wts li { flex-direction: row-reverse; padding-left: 0; padding-right: 18px; }
 .sd { flex: none; width: 7px; height: 7px; border-radius: 50%; border: 1.3px solid var(--border-strong); background: var(--bg); transition: background .3s, border-color .3s; }
@@ -130,7 +128,7 @@ html, body { overflow-x: clip; }
 [data-lit].lg .logo { opacity: 1; }
 .lg:hover { border-color: var(--accent-soft); }
 .medal { font: 700 13px var(--nf-display); }
-.lg::after { content: attr(data-name); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 5; font: 13px var(--nf-body); text-transform: none; white-space: nowrap; padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.lg::after { content: attr(data-name); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 5; font: 13px var(--nf-body); white-space: nowrap; padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); opacity: 0; pointer-events: none; transition: opacity .2s; }
 .lg:hover::after { opacity: 1; transition-delay: 1s; }
 /* Dual degree: both school logos feed one node, like "with Payramid" */
 .wts li.dual { gap: 0; }
@@ -153,13 +151,12 @@ html, body { overflow-x: clip; }
 .year { margin-top: 8px; font: 13px var(--nf-mono); color: var(--subtle); background: var(--bg); padding-inline: 4px; }
 /* Spacing follows the live Experience section: name, role, dates, then a clear gap before the lines */
 .body { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; min-width: 0; }
-.body h3 { font: 600 22px/1.25 var(--nf-display); text-transform: lowercase; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.body h3 { font: 600 22px/1.25 var(--nf-display); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .left.body h3 { justify-content: flex-end; }
 .body h3 a { text-decoration: none; }
 .body h3 a:hover { color: var(--accent); }
-.body .role { font: 17px/1.4 var(--nf-body); text-transform: lowercase; color: var(--text); }
+.body .role { font: 17px/1.4 var(--nf-body); color: var(--text); }
 .body .ctx, .body .dates { font: 14px var(--nf-mono); color: var(--subtle); }
-.body .ctx { text-transform: lowercase; }
 .body .hook { color: var(--text); font-size: 16.5px; line-height: 1.45; }
 .lines { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; font-size: 15.5px; line-height: 1.5; letter-spacing: -.015em; word-spacing: -.12em; color: color-mix(in srgb, var(--text) 72%, var(--bg)); }
 /* Company name sits on its own row so the node's underline has room before the role */
@@ -169,12 +166,17 @@ html, body { overflow-x: clip; }
 .left .core { flex-direction: row-reverse; }
 .cn { flex: none; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg) translateY(-2px); box-shadow: 0 0 0 3px var(--accent-bg-strong); }
 .stack { margin-top: 22px; }
-.stack b { display: block; font: 600 15px var(--nf-display); text-transform: lowercase; color: var(--text); }
+.stack summary { display: inline-flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; }
+.stack summary::-webkit-details-marker { display: none; }
+.stack summary::after { content: "−"; font: 15px var(--nf-mono); color: var(--subtle); transition: color .2s; }
+.stack:not([open]) summary::after { content: "+"; }
+.stack summary:hover::after, .stack summary:focus-visible::after { color: var(--accent); }
+.stack b { display: block; font: 600 15px var(--nf-display); color: var(--text); }
 .lines strong { color: var(--text); font-weight: 700; }
-.status-dot { font: 13px var(--nf-mono); color: var(--ok); text-transform: lowercase; display: inline-flex; align-items: center; gap: 5px; font-weight: 400; }
+.status-dot { font: 13px var(--nf-mono); color: var(--ok); display: inline-flex; align-items: center; gap: 5px; font-weight: 400; }
 .status-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 /* ls-style lists: plain words in a loose grid, no boxes, no separators */
-.ls { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font: 14px var(--nf-mono); color: var(--muted); text-transform: lowercase; }
+.ls { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font: 14px var(--nf-mono); color: var(--muted); }
 .left .ls, .lane.l .ls { justify-content: flex-end; }
 .shot { padding-top: 8px; min-width: 0; }
 .shot img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
@@ -191,7 +193,7 @@ html, body { overflow-x: clip; }
 .lane.l .unit .txt { grid-column: 1; grid-row: 1; }
 .snode { justify-self: center; margin-top: 5px; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--bg); transition: border-color .4s, background .4s, box-shadow .5s; }
 [data-lit].snode { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg-strong); }
-.unit h3 { font: 700 17px var(--nf-display); text-transform: lowercase; }
+.unit h3 { font: 700 17px var(--nf-display); }
 /* Category nodes are buttons: click to filter Skills and Projects to that category */
 button.snode { appearance: none; padding: 0; font: inherit; cursor: pointer; }
 button.snode:hover { border-color: var(--accent); }
@@ -202,24 +204,24 @@ button.snode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
    trace reaches it (data-lit). A filter redraw retracts and redraws them the same way. */
 :is(.lnode, .node, .dot, .snode, .via) { transition: opacity .4s, transform .45s, border-color .4s, color .4s, background .4s, box-shadow .6s; }
 :is(.lnode, .node, .dot, .snode, .via):not([data-lit]) { opacity: 0; transform: scale(.6); }
-:is(.titles, .row .body, .row .shot, .row .year, .unit h3, .feeds-label, .wts li, [data-branch] > b, .lines > li, [data-reveal]) { transition: opacity .45s, transform .5s; }
+:is(.titles, .row .body, .row .shot, .row .year, .unit h3, .feeds-label, .wts li, [data-branch] > :is(b, summary), .lines > li, [data-reveal]) { transition: opacity .45s, transform .5s; }
 .lhead:has(> .lnode:not([data-lit])) .titles,
 .row:has(> .rail > [data-node]:not([data-lit])) :is(.body, .shot, .year),
 .unit:has(> .snode:not([data-lit])) :is(h3, .feeds-label),
 .wts li:has(> :is(.sd, .lg):not([data-lit])),
-[data-branch]:not([data-lit]) > b,
+[data-branch]:not([data-lit]) > :is(b, summary),
 .lines > [data-branch]:not([data-lit]),
 [data-reveal]:not([data-lit]) { opacity: 0; transform: translateY(10px); }
 /* While the engine measures the layout to route the traces, those offsets are off */
-.board.measuring :is(.lnode, .node, .dot, .snode, .via, .titles, .row .body, .row .shot, .row .year, .unit h3, .feeds-label, .wts li, [data-branch] > b, .lines > li, [data-reveal]) { transform: none !important; transition: none !important; }
+.board.measuring :is(.lnode, .node, .dot, .snode, .via, .titles, .row .body, .row .shot, .row .year, .unit h3, .feeds-label, .wts li, [data-branch] > :is(b, summary), .lines > li, [data-reveal]) { transform: none !important; transition: none !important; }
 /* Filtered: the projects a category feeds, as links off its node, and why each row was picked */
-.feeds-label { margin-top: 22px; font: 13px var(--nf-mono); color: var(--subtle); text-transform: lowercase; }
+.feeds-label { margin-top: 22px; font: 13px var(--nf-mono); color: var(--subtle); }
 .feeds { margin-top: 8px; }
 .feeds a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
 .feeds a:hover { text-decoration-color: var(--accent); }
 .matched { font: 13px var(--nf-mono); color: var(--accent); }
 /* The filter's way back */
-.clear { appearance: none; border: 1px solid var(--accent); border-radius: 999px; background: var(--bg); color: var(--accent); font: 13px var(--nf-mono); text-transform: lowercase; cursor: pointer; transition: opacity .45s, transform .5s, background .2s; }
+.clear { appearance: none; border: 1px solid var(--accent); border-radius: 999px; background: var(--bg); color: var(--accent); font: 13px var(--nf-mono); cursor: pointer; transition: opacity .45s, transform .5s, background .2s; }
 .clear { margin-left: 10px; padding: 1px 9px; }
 .clear:hover { background: var(--accent-bg-strong); }
 .clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -233,7 +235,7 @@ button.snode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 .contact-body p { color: var(--muted); max-width: 52ch; }
 .contact-body .nbs { justify-content: center; }
 .contact-body .socials { display: none; }
-.channel { font: 14px var(--nf-mono); letter-spacing: .08em; color: var(--subtle); text-transform: lowercase; }
+.channel { font: 14px var(--nf-mono); letter-spacing: .08em; color: var(--subtle); }
 .channel span { color: var(--accent); margin-left: 6px; }
 
 /* Footer */
@@ -250,7 +252,7 @@ button.snode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3
 @keyframes lap { 0% { opacity: 0; --ang: 0deg; } 10% { opacity: 1; } 55% { opacity: 1; --ang: 360deg; } 100% { opacity: 0; --ang: 720deg; } }
 /* What the memory last stored, beside the node. Keyboard focus anywhere in the hub opens it; a tap's
    focus on the @ doesn't, or the contacts would stay open after the tap that closes it. */
-.readout { position: absolute; right: calc(100% + 14px); top: 26px; transform: translateY(-50%); font: 13px var(--nf-mono); color: var(--muted); white-space: nowrap; padding: 5px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 60%, transparent); border: 1px solid var(--border-strong); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); transition: opacity .2s; text-transform: lowercase; text-shadow: none; }
+.readout { position: absolute; right: calc(100% + 14px); top: 26px; transform: translateY(-50%); font: 13px var(--nf-mono); color: var(--muted); white-space: nowrap; padding: 5px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 60%, transparent); border: 1px solid var(--border-strong); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); transition: opacity .2s; text-shadow: none; }
 .memcell:is(.parked, .hover, :has(:focus-visible), .open) .readout { opacity: 0; }
 .memcell .at { cursor: pointer; padding: 0; appearance: none; }
 .memcell .at:focus-visible { outline: 2px solid var(--accent); outline-offset: 9px; }
@@ -410,10 +412,10 @@ body:has(.memcell:is(.hover, .open)) #trace .gate:not(.hid) { opacity: .15; }
 .zig-shot.no-image small, .post-hero.no-image small { position: absolute; bottom: 6px; left: 10px; color: var(--subtle); font-size: 11px; }
 .archive .zig-copy { grid-row: 1; grid-column: 1; text-align: right; }
 .archive .zig-item[data-side="right"] .zig-copy { grid-column: 2; text-align: left; }
-.zig-copy h3 { margin: 0; font: 700 19px/1.3 var(--nf-mono); text-transform: lowercase; }
+.zig-copy h3 { margin: 0; font: 700 19px/1.3 var(--nf-mono); }
 .zig-copy h3 a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 .zig-copy .dates { margin: 3px 0 0; color: var(--subtle); font-size: 13px; }
-.zig-status { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-size: 12px; text-transform: lowercase; }
+.zig-status { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-size: 12px; }
 .zig-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .zig-status.ongoing { color: var(--accent-soft); }
 .zig-status.hold { color: var(--warn); }
@@ -427,7 +429,7 @@ body:has(.memcell:is(.hover, .open)) #trace .gate:not(.hid) { opacity: .15; }
 .project-post { width: min(980px, 100%); margin: 0 auto; padding: 28px 0 0; }
 .post-back { margin-bottom: 28px; }
 .post-head .eyebrow { margin: 0; color: var(--subtle); font-size: 13px; letter-spacing: .08em; }
-.post-head h1 { margin: 4px 0 8px; font: 700 clamp(30px, 5vw, 46px)/1.08 var(--nf-mono); text-transform: lowercase; }
+.post-head h1 { margin: 4px 0 8px; font: 700 clamp(30px, 5vw, 46px)/1.08 var(--nf-mono); }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; color: var(--subtle); font-size: 13px; }
 .post-hero { position: relative; margin: 28px 0 0; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .post-hero img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -436,7 +438,7 @@ body:has(.memcell:is(.hover, .open)) #trace .gate:not(.hid) { opacity: .15; }
 .post-prose p { line-height: 1.65; }
 .post-section p + p { margin-top: 14px; }
 .post-prose .post-lede { margin: 0; color: var(--text); font-size: 18px; }
-.post-prose h2 { display: flex; align-items: center; gap: 10px; margin: 32px 0 10px; color: var(--text); font: 700 18px var(--nf-mono); text-transform: lowercase; }
+.post-prose h2 { display: flex; align-items: center; gap: 10px; margin: 32px 0 10px; color: var(--text); font: 700 18px var(--nf-mono); }
 .post-prose h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg-strong); }
 .post-highlights { display: grid; gap: 8px; margin: 0; padding: 0 0 0 4px; list-style: none; border-left: 1px solid var(--accent); }
 .post-highlights li { position: relative; padding-left: 22px; }
@@ -445,7 +447,7 @@ body:has(.memcell:is(.hover, .open)) #trace .gate:not(.hid) { opacity: .15; }
 .post-figure img { display: block; width: 100%; border: 1px solid var(--border); border-radius: 8px; }
 .post-figure figcaption { margin-top: 6px; color: var(--subtle); font-size: 13px; }
 .post-side { display: grid; align-content: start; gap: 22px; }
-.post-side b { display: block; color: var(--subtle); font-size: 13px; letter-spacing: .06em; text-transform: lowercase; }
+.post-side b { display: block; color: var(--subtle); font-size: 13px; letter-spacing: .06em; }
 .post-tech { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 0; padding: 0; list-style: none; }
 .post-tech li { padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: 12px; }
 .post-links { display: grid; justify-items: start; gap: 8px; margin-top: 7px; }

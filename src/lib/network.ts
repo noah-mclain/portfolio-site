@@ -57,6 +57,17 @@ const box = (el: Element): Box => {
   const r = el.getBoundingClientRect();
   return { l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY, b: r.bottom + scrollY, x: (r.left + r.right) / 2 + scrollX, y: (r.top + r.bottom) / 2 + scrollY };
 };
+/** The centre of a text element's visible ink (e.g. the round of a "."), not of its line box. */
+const inkCenter = (el: Element): Pt => {
+  const r = el.getBoundingClientRect();
+  const ctx = document.createElement('canvas').getContext('2d')!;
+  ctx.font = getComputedStyle(el).font;
+  const m = ctx.measureText(el.textContent ?? '');
+  // An inline box's top sits one font ascent above the baseline
+  const base = r.top + scrollY + m.fontBoundingBoxAscent;
+  return [r.left + scrollX + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2,
+    base - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2];
+};
 const rects = (el: Element) => {
   const rg = document.createRange();
   rg.selectNodeContents(el);
@@ -121,7 +132,8 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
    * A sub-node with its own list (an award's details) fans out again from itself.
    */
   function fanOut(ax: number, ay: number, list: Element | null, defaultW: number) {
-    if (!list) return;
+    // A folded list (closed <details>) has no layout, so it gets no traces until it opens
+    if (!list || list.closest('details:not([open])')) return;
     for (const li of list.querySelectorAll<HTMLElement>(':scope > li')) {
       const sd = li.querySelector<HTMLElement>(':scope > .sd, :scope > .lg');
       if (!sd) continue;
@@ -184,21 +196,23 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
     if (!narrow) {
       // Lead-in from the period in "nada.". If any hero text reaches further right than the period
       // (the name wrapped, or a long tagline), step right past it first so the line never crosses text.
-      const o = box($('[data-origin]'));
+      // The line leaves from the middle of the period, so the dot itself is the start node
+      const [sx, sy] = inkCenter($('[data-origin]'));
       const fs = parseFloat(getComputedStyle($('.hero h1')).fontSize);
+      const under = box($('[data-origin]')).b - fs * 0.18; // where the run used to start, just under the dot
       const copy = $('#hero-copy');
       const below = [...copy.children].filter((c) => c.tagName !== 'H1');
       const textRight = Math.max(...below.map((c) => Math.max(...rects(c).map((r) => r.right + scrollX), 0)));
       const limit = (box(copy).r + box($('#portrait')).l) / 2;
-      const sx = o.x, sy = o.b - fs * 0.18;
       const xc = Math.min(limit, Math.max(sx, textRight + 28));
       if (xc - sx > 1) {
-        const yr = sy + 14;
-        trace([[sx, sy], [sx, yr], [xc - J, yr], [xc, yr + J]], { start: 'pad' });
+        const yr = under + 14;
+        trace([[sx, sy], [sx, yr], [xc - J, yr], [xc, yr + J]]);
         x = xc; y = yr + J;
       } else {
-        trace([[sx, sy], [sx, sy + 24]], { start: 'pad' });
-        x = sx; y = sy + 24;
+        const yr = under + 24;
+        trace([[sx, sy], [sx, yr]]);
+        x = sx; y = yr;
       }
     } else {
       x = cx; y = box($('.hero')).b;
@@ -502,6 +516,11 @@ export function startNetwork(board: HTMLElement, commit: (cat: SkillTag | null) 
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-jump]');
     if (!a) return;
     e.preventDefault();
+    // The brand link goes to the very top of the page, not to the hero's box below it
+    if (a.getAttribute('href') === '#home') {
+      window.scrollTo({ top: 0, behavior: smooth() });
+      return;
+    }
     // "with Payramid" falls back to Projects when a filter left Payramid out
     const to = document.querySelector(a.getAttribute('href')!) ?? document.getElementById('projects');
     to?.scrollIntoView({ behavior: smooth(), block: a.classList.contains('via') ? 'center' : 'start' });

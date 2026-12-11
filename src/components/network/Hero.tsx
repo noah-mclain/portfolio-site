@@ -8,11 +8,11 @@ export function Hero() {
   return (
     <header className="hero" id="home">
       <div className="hero-copy" id="hero-copy">
-        <p className="status lc"><i />{profile.availability}</p>
-        <h1 className="lc">
+        <p className="status"><i />{profile.availability}</p>
+        <h1>
           Hey, I'm <span className="name">{profile.firstName}</span><span data-origin="">.</span>
         </h1>
-        <p className="title lc">{profile.title}</p>
+        <p className="title">{profile.title}</p>
         <p className="tagline">{profile.tagline}</p>
         <div className="nbs">
           <NodeLink primary href="#projects" data-jump="">View my work</NodeLink>

@@ -11,7 +11,7 @@ export function Experience() {
           <li className="row" key={e.organization}>
             <div className="rail">
               <span className="node" data-node="">
-                {e.logo && <span className="logo" style={vars({ '--logo': `url('${e.logo}')` })} />}
+                {e.logo && <span className="logo" style={vars({ '--logo': `url("${e.logo}")` })} />}
               </span>
               <span className="year">{e.startDate.split(' ')[1]}</span>
             </div>
@@ -20,7 +20,7 @@ export function Experience() {
               <h3><a href={e.url} target="_blank" rel="noopener" data-org="">{e.organization}</a></h3>
               <p className="role">{e.role}</p>
               {e.context && <p className="ctx">{e.context}</p>}
-              <p className="dates lc">{e.startDate} to {e.endDate}</p>
+              <p className="dates">{e.startDate} to {e.endDate}</p>
               <ul className="lines">
                 {e.takeaways.map((t) => <li key={t} data-branch="">{rich(t)}</li>)}
               </ul>

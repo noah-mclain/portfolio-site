@@ -54,7 +54,10 @@ export default function App() {
     // Leaving the archive for a section link (e.g. "Back home" -> #projects): the section
     // only exists after this render, so the browser couldn't jump to it on hashchange.
     const target = window.location.hash.slice(1);
-    if (target && !target.startsWith('/')) {
+    // "home" is the top of the page, not the hero's box (which sits below the page's top padding).
+    if (target === 'home') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    } else if (target && !target.startsWith('/')) {
       document.getElementById(target)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
     }
   }, [isArchive, isPost, project]);
